@@ -13,7 +13,7 @@ export function Closing() {
         <p className="font-display text-xl italic leading-relaxed text-muted">{invitation.closing}</p>
         <p className="mt-8 text-sm text-muted">{invitation.signOff}</p>
         <p className="mt-1 font-display text-xl text-ink">{invitation.signOffNames}</p>
-        <p className="names mt-6 text-4xl leading-tight text-wine">
+        <p className="names mt-6 text-[3.4rem] leading-none text-wine">
           <span className="block">{couple.bride}</span>
           <span className="block">&amp; {couple.groom}</span>
         </p>

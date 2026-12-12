@@ -27,7 +27,7 @@
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ml: "Manjari", "Noto Sans Malayalam", "Kartika", sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
-  --font-names: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-names: "Allura", "Segoe Script", cursive;
 }
 
 html {
@@ -54,11 +54,12 @@ body,
   background-attachment: fixed;
 }
 
-/* The couple's names: a clear serif that older guests can read easily. */
+/* The couple's names: Allura, the font of the printed card, thickened slightly as it is there. */
 .names {
   font-family: var(--font-names);
-  font-weight: 500;
-  padding: 0.1em 0;
+  font-weight: 400;
+  -webkit-text-stroke: 0.018em currentColor;
+  padding: 0.1em 0.14em;
 }
 
 @keyframes sway {
@@ -71,17 +72,34 @@ body,
   transform-origin: 0 0;
 }
 
+.sway-center {
+  animation: sway 2.6s ease-in-out infinite alternate;
+  transform-origin: 50% 0;
+}
+
+/* Butterfly wings beat around the body. */
+@keyframes flap {
+  from { transform: rotateY(4deg); }
+  to { transform: rotateY(74deg); }
+}
+.wing {
+  animation: flap var(--flap, 0.22s) ease-in-out infinite alternate;
+  transform-origin: 100% 50%;
+}
+
+/* Soft golden beams behind the envelope. */
+.light-rays {
+  background: repeating-conic-gradient(rgb(240 205 150 / 0.55) 0deg 7deg, transparent 7deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 8%, rgb(0 0 0 / 0.45) 35%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 8%, rgb(0 0 0 / 0.45) 35%, transparent 68%);
+}
+
 @keyframes nudge {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(9px); }
 }
 .nudge { animation: nudge 1.7s ease-in-out infinite; }
 
-@keyframes breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-.breathe { animation: breathe 2.2s ease-in-out infinite; }
 
 :focus-visible {
   outline: 2px solid var(--c-wine);

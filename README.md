@@ -15,10 +15,10 @@ Personalised links: `http://localhost:5173/?name=Adinan` shows "For Adinan" on t
 
 ## Page structure
 
-1. **Envelope**: sealed with "NF". Tapping it opens the flap, draws out the card and starts the music.
+1. **Envelope**: sealed with "NF". After 2 seconds it opens by itself (a tap opens it sooner): the seal cracks, butterflies fly out, the card rises, and the scene fades into the page. Browsers block sound until the guest touches the screen, so the music starts on their first tap.
 2. **Names**: Bismillah and the couple's names inside an arch that draws itself.
 3. **The letter**: the wording of the printed card, and an ayah.
-4. **Save the date**: pull the tassel (or tap it) to unroll the date, then a live countdown.
+4. **Save the date**: a scroll that unrolls by itself when the guest reaches it, then a live countdown.
 5. **The celebration**: Nikah and reception, with times.
 6. **How to reach us**: Get directions, Copy address, Add to calendar, Call for details.
 7. **RSVP**: Attending / Unable to attend / Not sure yet. "Attending" adds the guest count.

@@ -27,16 +27,20 @@ export function useAudio(src: string, volume = 0.5) {
     };
   }, [src, volume]);
 
-  const play = useCallback(async () => {
+  /** Resolves to true once the music is playing. */
+  const play = useCallback(async (): Promise<boolean> => {
     const audio = audioRef.current;
-    if (!audio || !audio.paused) return;
+    if (!audio) return false;
+    if (!audio.paused) return true;
     try {
       await audio.play();
       setStarted(true);
       setPlaying(true);
+      return true;
     } catch {
       // Autoplay refused or file missing: the invitation carries on silently.
       setPlaying(false);
+      return false;
     }
   }, []);
 

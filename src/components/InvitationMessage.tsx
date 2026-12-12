@@ -51,9 +51,9 @@ export function InvitationMessage() {
         <Words text={invitation.line} className="mx-auto mt-8 max-w-sm font-display text-xl font-light leading-relaxed text-ink" />
 
         <Reveal delay={0.15} className="mt-8">
-          <p className="names text-[2.5rem] leading-tight text-wine">{couple.bride}</p>
+          <p className="names text-[3.6rem] leading-none text-wine">{couple.bride}</p>
           <p className="my-2 font-display italic text-gold-text">with</p>
-          <p className="names text-[2.5rem] leading-tight text-wine">{couple.groom}</p>
+          <p className="names text-[3.6rem] leading-none text-wine">{couple.groom}</p>
           <p className="mt-4 text-sm text-ink">{invitation.groomParents}</p>
           <p className="mt-1 text-sm text-muted">{invitation.groomAddress}</p>
         </Reveal>

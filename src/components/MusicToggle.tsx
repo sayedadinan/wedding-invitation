@@ -5,6 +5,7 @@ export function MusicToggle({ playing, onToggle }: { playing: boolean; onToggle:
   return (
     <button
       type="button"
+      data-music
       onClick={onToggle}
       aria-pressed={playing}
       aria-label={playing ? 'Pause nasheed' : 'Play nasheed'}
