@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { wedding } from '../config/wedding';
 import { ease } from '../lib/motion';
-import { Butterfly } from './Butterflies';
 import { FloralCorner, Flourish } from './Flora';
 
 const ARCH = 'M8 592V190C8 108 92 92 180 10 268 92 352 108 352 190V592Z';
@@ -63,9 +62,6 @@ export function Hero() {
           transition={{ duration: 1.1, delay: 0.5, ease }}
         >
           <FloralCorner />
-          <span className="absolute left-[44%] top-[2%] rotate-[24deg]">
-            <Butterfly size={34} tone={2} flap={1.1} />
-          </span>
         </motion.div>
         <motion.div
           className="absolute -bottom-3 -right-3 w-32 sm:-right-12 sm:w-44"
@@ -74,9 +70,6 @@ export function Hero() {
           transition={{ duration: 1.1, delay: 0.7, ease }}
         >
           <FloralCorner className="rotate-180" />
-          <span className="absolute left-[30%] top-[34%] -rotate-[28deg]">
-            <Butterfly size={30} tone={0} flap={1.4} />
-          </span>
         </motion.div>
 
         <div className="relative w-full px-6 pt-[14%]">

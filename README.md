@@ -15,7 +15,7 @@ Personalised links: `http://localhost:5173/?name=Adinan` shows "For Adinan" on t
 
 ## Page structure
 
-1. **Envelope**: sealed with "NF". After 2 seconds it opens by itself (a tap opens it sooner): the seal cracks, butterflies fly out, the card rises, and the scene fades into the page. Browsers block sound until the guest touches the screen, so the music starts on their first tap.
+1. **Envelope**: sealed with "NF". After 2 seconds it opens by itself (a tap opens it sooner): the seal cracks, poppers go off, the card rises, and the scene fades into the page. Browsers block sound until the guest touches the screen, so the music starts on their first tap.
 2. **Names**: Bismillah and the couple's names inside an arch that draws itself.
 3. **The letter**: the wording of the printed card, and an ayah.
 4. **Save the date**: a scroll that unrolls by itself when the guest reaches it, then a live countdown.

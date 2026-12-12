@@ -9,14 +9,14 @@ import { FloralCorner } from './Flora';
 const AUTO_OPEN_MS = 2000;
 
 // Moments in the opening, in ms after it starts. Slow on purpose, so everyone can follow it.
-const BURST_AT = 600; // the seal gives way and the butterflies come out
+const BURST_AT = 600; // the seal gives way and the poppers go off
 const REVEAL_AT = 5000; // the risen card and envelope melt into the page
 const DONE_AT = 6500;
 
 interface CoverProps {
   guestName: string | null;
-  /** The seal breaks at this point on the screen. */
-  onBurst: (x: number, y: number) => void;
+  /** The seal breaks: time for the poppers. */
+  onBurst: () => void;
   /** The page should be drawn now: the envelope is about to fade into it. */
   onReveal: () => void;
   onDone: () => void;
@@ -57,8 +57,8 @@ function SealHalf({ side, text, broken }: { side: 'left' | 'right'; text: string
 }
 
 /**
- * The opening scene. A sealed envelope turns into view, the seal cracks on its own and lets out the
- * butterflies, the flap lifts, the card rises, and the scene melts into the invitation.
+ * The opening scene. A sealed envelope turns into view, the seal cracks on its own with a
+ * shower of poppers, the flap lifts, the card rises, and the scene melts into the invitation.
  */
 export function Cover({ guestName, onBurst, onReveal, onDone }: CoverProps) {
   const reduce = useReducedMotion();
@@ -66,7 +66,6 @@ export function Cover({ guestName, onBurst, onReveal, onDone }: CoverProps) {
   const [leaving, setLeaving] = useState(false);
   const started = useRef(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-  const sealRef = useRef<HTMLSpanElement>(null);
   const { bride, groom } = wedding.couple;
   const initials = `${bride.split(' ').pop()?.[0] ?? ''}${groom[0]}`;
 
@@ -80,10 +79,7 @@ export function Cover({ guestName, onBurst, onReveal, onDone }: CoverProps) {
     }
     const at = (ms: number, run: () => void) => timers.current.push(setTimeout(run, ms));
     setOpening(true);
-    at(BURST_AT, () => {
-      const seal = sealRef.current?.getBoundingClientRect();
-      if (seal) onBurst(seal.left + seal.width / 2, seal.top + seal.height / 2);
-    });
+    at(BURST_AT, onBurst);
     at(REVEAL_AT, () => {
       onReveal();
       setLeaving(true);
@@ -210,7 +206,7 @@ export function Cover({ guestName, onBurst, onReveal, onDone }: CoverProps) {
             </motion.span>
 
             {/* Wax seal, with a gold ring that closes as the moment comes */}
-            <span ref={sealRef} className="absolute left-1/2 top-[62%] z-[5] -ml-10 -mt-10 block size-20">
+            <span className="absolute left-1/2 top-[62%] z-[5] -ml-10 -mt-10 block size-20">
               <svg viewBox="0 0 120 120" className="absolute -inset-3 -rotate-90" aria-hidden="true">
                 <motion.circle
                   cx="60"

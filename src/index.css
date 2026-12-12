@@ -77,16 +77,6 @@ body,
   transform-origin: 50% 0;
 }
 
-/* Butterfly wings beat around the body. */
-@keyframes flap {
-  from { transform: rotateY(4deg); }
-  to { transform: rotateY(74deg); }
-}
-.wing {
-  animation: flap var(--flap, 0.22s) ease-in-out infinite alternate;
-  transform-origin: 100% 50%;
-}
-
 /* Soft golden beams behind the envelope. */
 .light-rays {
   background: repeating-conic-gradient(rgb(240 205 150 / 0.55) 0deg 7deg, transparent 7deg 20deg);

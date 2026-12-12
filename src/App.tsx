@@ -3,7 +3,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { wedding } from './config/wedding';
 import { getGuestName } from './lib/guestName';
 import { useAudio } from './hooks/useAudio';
-import { ButterflyBurst, WanderingButterflies } from './components/Butterflies';
+import { Poppers } from './components/Celebration';
 import { Cover } from './components/Cover';
 import { DateReveal } from './components/DateReveal';
 import { FloraDefs } from './components/Flora';
@@ -22,7 +22,7 @@ export default function App() {
   const { play } = audio;
   const [revealed, setRevealed] = useState(false); // the page is drawn behind the opening doors
   const [opened, setOpened] = useState(false); // the opening scene is over
-  const [burst, setBurst] = useState<{ x: number; y: number } | null>(null);
+  const [burst, setBurst] = useState(0);
 
   // No scrolling until the invitation has opened.
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function App() {
     return stop;
   }, [play]);
 
-  const handleBurst = useCallback((x: number, y: number) => setBurst({ x, y }), []);
+  const handleBurst = useCallback(() => setBurst(1), []);
   const handleReveal = useCallback(() => {
     window.scrollTo(0, 0);
     setRevealed(true);
@@ -54,12 +54,11 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <FloraDefs />
       <AnimatePresence>{!opened && <Cover key="cover" guestName={guestName} onBurst={handleBurst} onReveal={handleReveal} onDone={handleDone} />}</AnimatePresence>
-      {burst && <ButterflyBurst x={burst.x} y={burst.y} count={18} />}
+      <Poppers burst={burst} />
 
       {revealed && (
         <>
           <Petals />
-          <WanderingButterflies />
           <div id="top" />
           <main className="relative z-10">
             <Hero />

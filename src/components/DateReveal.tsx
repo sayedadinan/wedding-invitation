@@ -3,7 +3,6 @@ import { AnimatePresence, animate, motion, useInView, useMotionValue, useReduced
 import { mainEvent, wedding } from '../config/wedding';
 import { formatEventDate } from '../lib/date';
 import { ease } from '../lib/motion';
-import { ButterflyBurst } from './Butterflies';
 import { Poppers } from './Celebration';
 import { CountdownStrip } from './CountdownStrip';
 import { Heading } from './Heading';
@@ -29,7 +28,6 @@ export function DateReveal() {
   const height = useMotionValue(0);
   const contentOpacity = useTransform(height, [60, FULL * 0.8], [0, 1]);
   const [revealed, setRevealed] = useState(false);
-  const [burst, setBurst] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (!inView) return;
@@ -37,11 +35,7 @@ export function DateReveal() {
       duration: reduce ? 0 : 1.7,
       delay: reduce ? 0 : 0.5,
       ease: [0.45, 0, 0.15, 1],
-      onComplete: () => {
-        const box = scrollRef.current?.getBoundingClientRect();
-        if (box) setBurst({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
-        setRevealed(true);
-      },
+      onComplete: () => setRevealed(true),
     });
     return () => unroll.stop();
   }, [height, inView, reduce]);
@@ -51,7 +45,6 @@ export function DateReveal() {
   return (
     <section className="px-6 py-16 sm:px-12" aria-labelledby="date-heading">
       <Poppers burst={revealed ? 1 : 0} />
-      {burst && <ButterflyBurst x={burst.x} y={burst.y} count={9} />}
       <div className="mx-auto max-w-md">
         <Heading id="date-heading" title="Save the date">
           Insha Allah, we will see you there.
