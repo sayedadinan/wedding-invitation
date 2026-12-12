@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { buildIcs, ICS_PATH } from './src/lib/calendar';
@@ -19,6 +19,14 @@ function calendarFile(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), tailwindcss(), calendarFile()],
-});
+/** Link previews (WhatsApp etc.) need a full image address. Netlify sets URL during the build. */
+function siteUrl(url: string): Plugin {
+  return {
+    name: 'wedding-site-url',
+    transformIndexHtml: (html) => html.split('%SITE_URL%').join(url.replace(/\/$/, '')),
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), tailwindcss(), calendarFile(), siteUrl(loadEnv(mode, '.', 'URL').URL ?? '')],
+}));

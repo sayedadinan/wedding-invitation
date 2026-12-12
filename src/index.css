@@ -2,15 +2,15 @@
 
 /* Colours come from src/config/wedding.ts (applied in main.tsx); these are fallbacks. */
 :root {
-  --c-paper: #fbf6ee;
-  --c-paperDeep: #f3e9da;
-  --c-wine: #5c1626;
-  --c-wineDeep: #3b0d18;
-  --c-ink: #2b1a1d;
-  --c-muted: #6b5358;
-  --c-gold: #b48a4a;
-  --c-goldText: #8a6530;
-  --c-line: #e3d3bc;
+  --c-paper: #fcf4f5;
+  --c-paperDeep: #f6e4e8;
+  --c-wine: #7a2338;
+  --c-wineDeep: #571527;
+  --c-ink: #3a1a22;
+  --c-muted: #7a5660;
+  --c-gold: #bc9163;
+  --c-goldText: #885f36;
+  --c-line: #ecd5da;
 }
 
 @theme inline {
@@ -26,7 +26,8 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ml: "Manjari", "Noto Sans Malayalam", "Kartika", sans-serif;
-  --font-arabic: "Reem Kufi", "Noto Kufi Arabic", "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --font-names: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -43,24 +44,44 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Paper: ivory base with a faint fibre grain. */
+/* Paper: a blush tint with two soft pools of light. */
 body,
 .paper-bg {
   background-color: var(--c-paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image:
+    radial-gradient(60rem 40rem at 10% -10%, #fff 0%, transparent 60%),
+    radial-gradient(50rem 40rem at 110% 60%, #f8e3e8 0%, transparent 65%);
+  background-attachment: fixed;
 }
 
-/* Gentle rising steam on the food illustrations. */
-@keyframes steam {
-  0% { transform: translateY(2px); opacity: 0; }
-  40% { opacity: 0.9; }
-  100% { transform: translateY(-4px); opacity: 0; }
+/* The couple's names: a clear serif that older guests can read easily. */
+.names {
+  font-family: var(--font-names);
+  font-weight: 500;
+  padding: 0.1em 0;
 }
-.steam {
-  animation: steam 2.4s ease-in-out infinite;
+
+@keyframes sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
 }
-.steam-2 { animation-delay: 0.6s; }
-.steam-3 { animation-delay: 1.2s; }
+.sway {
+  animation: sway 5.5s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(9px); }
+}
+.nudge { animation: nudge 1.7s ease-in-out infinite; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.breathe { animation: breathe 2.2s ease-in-out infinite; }
 
 :focus-visible {
   outline: 2px solid var(--c-wine);
@@ -68,17 +89,11 @@ body,
   border-radius: 4px;
 }
 
-/* Hollow numerals for the date motif. */
-.numeral-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--c-gold);
-}
-
 /* Deckled card: soft paper with a hairline and a low lift. */
 .paper-card {
-  background: color-mix(in oklab, var(--c-paperDeep) 70%, var(--c-paper));
+  background: rgb(255 255 255 / 0.82);
   border: 1px solid var(--c-line);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 14px 30px -22px rgb(59 13 24 / 0.35);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 14px 30px -22px rgb(87 21 39 / 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

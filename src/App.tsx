@@ -4,6 +4,10 @@ import { wedding } from './config/wedding';
 import { getGuestName } from './lib/guestName';
 import { useAudio } from './hooks/useAudio';
 import { Cover } from './components/Cover';
+import { DateReveal } from './components/DateReveal';
+import { FloraDefs } from './components/Flora';
+import { Hero } from './components/Hero';
+import { Petals } from './components/Petals';
 import { InvitationMessage } from './components/InvitationMessage';
 import { Timeline } from './components/Timeline';
 import { Venue } from './components/Venue';
@@ -22,20 +26,23 @@ export default function App() {
   }, [opened]);
 
   const handleOpen = () => {
-    void audio.play(); // started by the tap, so browsers allow it
     window.scrollTo(0, 0);
     setOpened(true);
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatePresence>{!opened && <Cover key="cover" guestName={guestName} onOpen={handleOpen} />}</AnimatePresence>
+      <FloraDefs />
+      <AnimatePresence>{!opened && <Cover key="cover" guestName={guestName} onTap={() => void audio.play()} onOpened={handleOpen} />}</AnimatePresence>
 
       {opened && (
         <>
+          <Petals />
           <div id="top" />
-          <main>
+          <main className="relative z-10">
+            <Hero />
             <InvitationMessage />
+            <DateReveal />
             <Timeline />
             <Venue />
             <Rsvp guestName={guestName} />

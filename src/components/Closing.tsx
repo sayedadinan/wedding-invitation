@@ -1,16 +1,21 @@
 import { ArrowUp } from 'lucide-react';
 import { wedding } from '../config/wedding';
+import { FloralCorner } from './Flora';
 import { Reveal } from './Reveal';
 
 export function Closing() {
   const { invitation, couple } = wedding;
   return (
-    <footer className="border-t border-line px-6 pb-24 pt-16 text-center sm:px-12">
+    <footer className="relative z-10 overflow-hidden px-6 pb-44 pt-12 text-center sm:px-12">
+      <FloralCorner className="absolute -bottom-5 -left-5 w-36 -scale-y-100 sm:w-64" />
+      <FloralCorner className="absolute -bottom-5 -right-5 w-36 rotate-180 sm:w-64" />
       <Reveal className="mx-auto max-w-md">
         <p className="font-display text-xl italic leading-relaxed text-muted">{invitation.closing}</p>
-        <p className="mt-8 text-xs font-semibold uppercase tracking-[0.24em] text-gold-text">{invitation.familySignOff}</p>
-        <p className="mt-2 font-display text-3xl font-light text-wine">
-          {couple.bride} <span className="italic text-gold">&amp;</span> {couple.groom}
+        <p className="mt-8 text-sm text-muted">{invitation.signOff}</p>
+        <p className="mt-1 font-display text-xl text-ink">{invitation.signOffNames}</p>
+        <p className="names mt-6 text-4xl leading-tight text-wine">
+          <span className="block">{couple.bride}</span>
+          <span className="block">&amp; {couple.groom}</span>
         </p>
         <a
           href="#top"

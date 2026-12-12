@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-const COLORS = ['var(--c-wine)', 'var(--c-gold)', '#E9C98F', '#FFFFFF', '#D98C8C', '#F3E9DA'];
+const COLORS = ['var(--c-wine)', 'var(--c-gold)', '#E9B4C0', '#D98FA0', '#F3CDD5', '#B9586D'];
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 /** Party-popper burst from both bottom corners. Fires again whenever `burst` changes. */

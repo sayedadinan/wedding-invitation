@@ -6,10 +6,9 @@ export function mapsLink(event: WeddingEvent): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-/** Returns a tel: link, or null while the phone number is still a placeholder. */
-export function phoneLink(): string | null {
-  const phone = wedding.contact.phone;
-  if (!phone || isPlaceholder(phone)) return null;
-  const digits = phone.replace(/[^\d+]/g, '');
-  return digits.length >= 6 ? `tel:${digits}` : null;
+/** Numbers guests can call, each with a tel: link. Skips placeholders. */
+export function phoneLinks(): { name: string; phone: string; href: string }[] {
+  return wedding.contact.phones
+    .filter(({ phone }) => !isPlaceholder(phone) && phone.replace(/\D/g, '').length >= 6)
+    .map(({ name, phone }) => ({ name, phone, href: `tel:${phone.replace(/[^\d+]/g, '')}` }));
 }

@@ -1,6 +1,6 @@
-# Nidha Fathima — Wedding Invitation
+# Aysha Nidha & Favas: Wedding Invitation
 
-A mobile-first wedding invitation with an editorial layout (ivory paper, burgundy and gold), built with React, TypeScript, Vite, Tailwind CSS and Framer Motion. RSVPs (attendance, guest count, meal choices) go to a private Google Sheet through a Google Apps Script web app. It's hosted on Netlify.
+A mobile-first wedding invitation with an opening envelope, falling petals and a pull-to-reveal date (very light burgundy, wine and gold), built with React, TypeScript, Vite, Tailwind CSS and Framer Motion. RSVPs (attendance and guest count) go to a private Google Sheet through a Google Apps Script web app. It's hosted on Netlify.
 
 ## Run locally
 
@@ -15,14 +15,16 @@ Personalised links: `http://localhost:5173/?name=Adinan` shows "For Adinan" on t
 
 ## Page structure
 
-1. **Cover**: invitation line, couple's names, date and place, and a "View celebration details" button.
-2. **01 The invitation**: Bismillah, invitation wording, ayah, family sign-off.
-3. **02 Celebration plan**: timeline of the configured events (main event highlighted) with days-to-go.
-4. **03 Venue & directions**: Get directions, Add to calendar (.ics), Call for details.
-5. **04 RSVP**: Attending / Unable to attend / Not sure yet. "Attending" adds the guest count and meal split, and the meal total must equal the guest count. The guest reviews, then submits.
-6. **Closing**: closing line, names, back to top.
+1. **Envelope**: sealed with "NF". Tapping it opens the flap, draws out the card and starts the music.
+2. **Names**: Bismillah and the couple's names inside an arch that draws itself.
+3. **The letter**: the wording of the printed card, and an ayah.
+4. **Save the date**: pull the tassel (or tap it) to unroll the date, then a live countdown.
+5. **The celebration**: Nikah and reception, with times.
+6. **How to reach us**: Get directions, Copy address, Add to calendar, Call for details.
+7. **RSVP**: Attending / Unable to attend / Not sure yet. "Attending" adds the guest count.
+8. **Closing**: compliments, names, back to top.
 
-Music never autoplays. The "Nasheed" button appears after the guest scrolls past the cover.
+The flowers, petals, envelope and route picture are drawn in code (`Flora.tsx`, `Petals.tsx`, `Cover.tsx`, `RouteArt.tsx`). `public/og.jpg` is the picture shown when the link is shared.
 
 ## Edit the wedding details
 
@@ -32,10 +34,9 @@ Everything lives in **`src/config/wedding.ts`**. Values in `[square brackets]` a
 |---|---|
 | Groom's name | `couple.groom` |
 | Events (name, date/time, venue, map link) | `events` (add more entries for more events; mark one `main: true`) |
-| Phone for "Call for details" | `contact.phone` |
+| Phone numbers for "Call for details" | `contact.phones` |
 | Wording | `invitation.*` |
 | Max guests per RSVP | `rsvp.maxAttendees` (also `MAX_ATTENDEES` in `apps-script/Code.gs`) |
-| Meal options | `rsvp.meals` (keep the ids in sync with `MEALS` in `apps-script/Code.gs`) |
 | Music | `audio.src`, or `''` to disable |
 
 ## Google Sheets + Apps Script setup
@@ -46,13 +47,13 @@ Everything lives in **`src/config/wedding.ts`**. Values in `[square brackets]` a
 4. Copy the **Web app URL** (ends in `/exec`). Opening it should show `{"ok":true,"message":"RSVP endpoint is running."}`.
 5. Test a write:
    ```bash
-   curl -L -H "Content-Type: text/plain" -d '{"submissionId":"test-12345678","guestName":"Test","status":"attending","count":2,"meals":{"beef-biriyani":1,"neychoru-stew":1},"website":""}' "YOUR_EXEC_URL"
+   curl -L -H "Content-Type: text/plain" -d '{"submissionId":"test-12345678","guestName":"Test","status":"attending","count":2,"website":""}' "YOUR_EXEC_URL"
    ```
    This should return `{"ok":true}` and add a row to the **RSVP** tab. Delete the test row afterwards.
 
-**RSVP tab:** Guest Name | Status (Attending / Declined / Not sure yet) | Count of Members | Beef biriyani | Neychoru + stew curry | Updated Date | Submission ID
+**RSVP tab:** Guest Name | Status (Attending / Declined / Not sure yet) | Count of Members | Updated Date | Submission ID
 
-**Summary tab:** created automatically, with live totals for guests attending, each meal, not sure and declined. The sheet is the host's private management view, and nothing is ever returned to the website.
+**Summary tab:** created automatically, with live totals for guests attending, not sure and declined. The sheet is the host's private management view, and nothing is ever returned to the website.
 
 > If you edit `Code.gs` later, use **Deploy → Manage deployments → ✎ → Version: New version**. That keeps the same URL.
 > If you created the sheet with the older 3- or 5-column layout, delete the old RSVP and Summary tabs (or start a new sheet) so the new headers are created.
@@ -65,7 +66,7 @@ Add the URL to `.env.local` (locally) or in Netlify under **Site configuration �
 VITE_RSVP_ENDPOINT=https://script.google.com/macros/s/XXXX/exec
 ```
 
-**Demo mode:** while no endpoint is set and `rsvp.demoMode` is `true`, the RSVP shows a "Demo preview" banner. After submitting, it says "This response was not sent". It never claims the family received anything. With an endpoint set, it says "Your response has been sent" only after the script confirms the row was written. The script validates everything server-side, including that meal quantities add up to the guest count.
+**Without an endpoint**, the live site tells guests that RSVP is not connected yet, so no reply is silently lost. `npm run dev` lets you test the whole form without saving. (`rsvp.demoMode: true` pretends to send on the live site too; use it only for promo videos.) With an endpoint set, the thank-you screen appears only after the script confirms the row was written. The script validates everything server-side.
 
 ## Deploy to Netlify
 
@@ -79,13 +80,12 @@ Build settings come from `netlify.toml` (`npm run build`, publish folder `dist`)
 
 ## Testing checklist
 
-- [ ] `/` shows "Wedding invitation"; `/?name=Adinan` shows "For Adinan" and pre-fills the name
+- [ ] `/` shows "A letter for you"; `/?name=Adinan` shows "For Adinan" and pre-fills the name
 - [ ] `/?name=<script>alert(1)</script>` is rejected (no name shown)
 - [ ] Get directions opens the Maps link; Add to calendar downloads an .ics file with the correct date and time
-- [ ] Attending: count 4, meals 2 + 2 → review shows both; 2 + 1 shows "Choose meals for 1 person more"; 2 + 3 shows "too many"
-- [ ] "Review my response" is disabled until the meals match the count
-- [ ] Unable to attend / Not sure yet: no count or meals asked; the sheet stores 0
-- [ ] Demo mode: banner visible, result says "not sent"
+- [ ] Attending: choose 4 → the review page shows 4 people
+- [ ] Unable to attend / Not sure yet: no count asked; the sheet stores 0
+- [ ] No endpoint: the live build says RSVP is not connected; `npm run dev` shows the thank-you screen
 - [ ] Connected: a row appears in the sheet; with Wi-Fi off, an error and "Try again" appear (no false success)
 - [ ] Double-tapping Send creates one row
 - [ ] Narrow phone (360px): no sideways scrolling; reduce-motion setting respected

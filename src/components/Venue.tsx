@@ -1,38 +1,52 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarPlus, MapPin, Navigation, Phone } from 'lucide-react';
+import { CalendarPlus, Check, Copy, Navigation, Phone } from 'lucide-react';
 import { mainEvent } from '../config/wedding';
 import { googleCalendarUrl, ICS_PATH } from '../lib/calendar';
-import { mapsLink, phoneLink } from '../lib/links';
+import { mapsLink, phoneLinks } from '../lib/links';
 import { ease } from '../lib/motion';
+import { Heading } from './Heading';
 import { Reveal } from './Reveal';
-import { SectionLabel } from './SectionLabel';
+import { RouteArt } from './RouteArt';
 
 const secondaryBtn =
   'inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-wine/40 px-3 text-[0.8rem] font-semibold text-wine transition-colors hover:bg-wine/5';
 
 export function Venue() {
-  const tel = phoneLink();
+  const phones = phoneLinks();
   const google = googleCalendarUrl(mainEvent);
-  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [open, setOpen] = useState<'calendar' | 'call' | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(`${mainEvent.venueName}, ${mainEvent.address}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked: the address is still on screen to select by hand.
+    }
+  }
 
   return (
     <section className="px-6 py-16 sm:px-12" aria-labelledby="venue-heading">
-      <div className="mx-auto max-w-2xl">
-        <SectionLabel index="03" label="Venue & directions" />
+      <div className="mx-auto max-w-xl">
+        <Heading id="venue-heading" title="How to reach us" />
 
-        <Reveal className="paper-card mt-8 rounded-3xl p-6">
-          <MapPin className="text-gold" size={26} strokeWidth={1.5} aria-hidden="true" />
-          <h2 id="venue-heading" className="mt-4 font-display text-3xl text-ink">
-            {mainEvent.venueName}
-          </h2>
+        <Reveal className="paper-card mt-8 rounded-3xl p-5 text-center sm:p-6">
+          <RouteArt />
+          <h3 className="mt-5 font-display text-[1.7rem] leading-tight text-wine">{mainEvent.venueName}</h3>
           <address className="mt-2 not-italic leading-relaxed text-muted">{mainEvent.address}</address>
+          <button type="button" onClick={copyAddress} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-wine">
+            {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+            <span aria-live="polite">{copied ? 'Address copied' : 'Copy address'}</span>
+          </button>
 
           <a
             href={mapsLink(mainEvent)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-wine px-6 font-semibold text-paper transition-colors hover:bg-wine-deep"
+            className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-wine px-6 font-semibold text-paper transition-colors hover:bg-wine-deep"
           >
             <Navigation size={18} aria-hidden="true" />
             Get directions
@@ -42,29 +56,49 @@ export function Venue() {
             <button
               type="button"
               className={secondaryBtn}
-              aria-expanded={calendarOpen}
+              aria-expanded={open === 'calendar'}
               aria-controls="calendar-options"
-              onClick={() => setCalendarOpen((o) => !o)}
+              onClick={() => setOpen((o) => (o === 'calendar' ? null : 'calendar'))}
             >
               <CalendarPlus size={17} aria-hidden="true" />
               Add to calendar
             </button>
-            {tel ? (
-              <a href={tel} className={secondaryBtn}>
-                <Phone size={17} aria-hidden="true" />
-                Call for details
-              </a>
-            ) : (
-              <span className={`${secondaryBtn} cursor-not-allowed border-line text-muted/60 hover:bg-transparent`}>
-                <Phone size={17} aria-hidden="true" />
-                Call for details
-              </span>
-            )}
+            <button
+              type="button"
+              className={secondaryBtn}
+              aria-expanded={open === 'call'}
+              aria-controls="call-options"
+              onClick={() => setOpen((o) => (o === 'call' ? null : 'call'))}
+            >
+              <Phone size={17} aria-hidden="true" />
+              Call for details
+            </button>
           </div>
 
           <AnimatePresence initial={false}>
-            {calendarOpen && (
+            {open === 'call' && (
               <motion.div
+                key="call"
+                id="call-options"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3, ease }}
+                className="overflow-hidden"
+              >
+                <div className="mt-3 grid gap-2 rounded-2xl bg-paper p-3">
+                  {phones.map(({ name, phone, href }) => (
+                    <a key={href} href={href} className={secondaryBtn}>
+                      <Phone size={15} aria-hidden="true" />
+                      {phone} {name && <span className="font-normal text-muted">· {name}</span>}
+                    </a>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+            {open === 'calendar' && (
+              <motion.div
+                key="calendar"
                 id="calendar-options"
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}

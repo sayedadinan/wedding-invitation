@@ -3,8 +3,7 @@
  *  WEDDING CONFIGURATION — edit this file only.
  *  Never put passwords or secret keys here: everything in this file is public.
  *
- *  NOTE: the couple, dates, venue and phone below are SAMPLE content for a
- *  promo video. Replace them before sending the link to real guests.
+ *  Names, wording, times, venue and phone come from the printed card.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -19,88 +18,82 @@ export interface WeddingEvent {
   address: string;
   /** Google Maps share link. If empty, a search link is built from the venue + address. */
   mapsUrl: string;
+  /** Show "11:00 AM to …" instead of only the start time. */
+  showEnd?: boolean;
   /** The highlighted event (shown on the cover and venue section). */
   main?: boolean;
 }
 
-export interface MealOption {
-  /** Stable id sent to the sheet — must match MEALS in apps-script/Code.gs. */
-  id: string;
-  label: string;
-  /** Which illustration to show. */
-  art: 'biriyani' | 'neychoru';
-}
+// Exact pin given by the family: 11°09'00.7"N 75°50'27.8"E
+const VENUE_MAP = 'https://www.google.com/maps/search/?api=1&query=11.150194,75.841056';
+const VENUE = 'UBC Vista Auditorium';
+const VENUE_ADDRESS = 'Poocherikunne, Mannur (Via), Kadalundi';
 
 const events: WeddingEvent[] = [
   {
-    id: 'thalennu',
-    name: 'Thalennu Reception',
-    dateTime: '2027-02-06T18:30:00+05:30',
-    durationMinutes: 210,
-    venueName: "Bride's Residence",
-    address: 'Feroke, Kozhikode, Kerala',
-    mapsUrl: '',
-  },
-  {
     id: 'nikah',
     name: 'Nikah',
-    dateTime: '2027-02-07T11:00:00+05:30',
-    durationMinutes: 90,
-    venueName: 'K Hills Auditorium',
-    address: 'Ramanattukara, Kozhikode, Kerala',
-    mapsUrl: '',
+    dateTime: '2027-01-31T11:00:00+05:30',
+    durationMinutes: 60,
+    venueName: VENUE,
+    address: VENUE_ADDRESS,
+    mapsUrl: VENUE_MAP,
     main: true,
   },
   {
     id: 'reception',
-    name: 'Wedding Lunch',
-    dateTime: '2027-02-07T12:30:00+05:30',
-    durationMinutes: 150,
-    venueName: 'K Hills Auditorium',
-    address: 'Ramanattukara, Kozhikode, Kerala',
-    mapsUrl: '',
+    name: 'Reception',
+    dateTime: '2027-01-31T12:00:00+05:30',
+    durationMinutes: 180,
+    showEnd: true,
+    venueName: VENUE,
+    address: VENUE_ADDRESS,
+    mapsUrl: VENUE_MAP,
   },
-];
-
-const meals: MealOption[] = [
-  { id: 'beef-biriyani', label: 'Beef biriyani', art: 'biriyani' },
-  { id: 'neychoru-stew', label: 'Neychoru + stew curry', art: 'neychoru' },
 ];
 
 export const wedding = {
   couple: {
-    bride: 'Aysha',
-    groom: 'Azhar',
+    bride: 'Aysha Nidha',
+    groom: 'Favas',
   },
 
   timeZone: 'Asia/Kolkata',
   events,
 
   invitation: {
-    bismillah: 'بسم الله الرحمن الرحيم',
+    bismillah: '\uFDFD', // single calligraphic Bismillah character
     bismillahTransliteration: 'Bismillahir Rahmanir Raheem',
-    line: 'With the blessings of Allah, we joyfully invite you to celebrate the wedding of',
-    presence: 'Your presence and duas would make our celebration even more special.',
+    bismillahMeaning: ['In the name of Allah', 'The most Gracious & the most Merciful'],
+    host: 'Zeenath',
+    hostDetail: '(W/o. Late Amanullah)',
+    hostAddress: 'Makkachiveed, Punathil Paramb, Beypore',
+    line: 'Cordially invites your esteemed presence with family on the auspicious occasion of the marriage of my daughter',
+    groomParents: 'S/o. Mr. Abdu Rahman. A P & Mrs. Rukkiya. A P',
+    groomAddress: 'Araparambil (H), Manalthodi, Olavanna, Calicut',
+    inshaAllah: 'Insha Allah',
     verse: 'And He placed between you affection and mercy.',
     verseReference: 'Surah Ar-Rum 30:21',
     closing: 'We look forward to celebrating this special occasion with you.',
-    familySignOff: 'With love, the families of',
+    signOff: 'With best compliments from',
+    signOffNames: 'Family & Friends',
   },
 
   contact: {
-    // Shown as a "Call for details" button. Include the country code. (Sample number — replace.)
-    phone: '+91 98765 43210',
+    // Shown under "Call for details". Include the country code. `name` is optional.
+    phones: [
+      { name: '', phone: '+91 95267 69931' },
+      { name: '', phone: '+91 90611 93324' },
+    ],
   },
 
   rsvp: {
     // Public Apps Script URL (ends with /exec). Prefer setting VITE_RSVP_ENDPOINT in .env.local / Netlify.
     endpoint: import.meta.env?.VITE_RSVP_ENDPOINT ?? '',
-    // While no endpoint is set, submissions show the normal thank-you screen WITHOUT saving anything.
-    // Fine for a promo video; set to false before sharing with real guests.
-    demoMode: true,
+    // true = pretend to send without saving (promo videos only). Keep false for real guests, so nobody's
+    // reply is silently lost. `npm run dev` always allows a test reply.
+    demoMode: false,
     maxAttendees: 15,
-    meals,
-    mealNote: 'ആദ്യം വരുമെന്ന് പറയൂ… ഭക്ഷണം നമുക്ക് സെറ്റ് ചെയ്യാം 😄',
   },
 
   audio: {
@@ -110,15 +103,15 @@ export const wedding = {
   },
 
   theme: {
-    paper: '#FBF6EE',
-    paperDeep: '#F3E9DA',
-    wine: '#5C1626',
-    wineDeep: '#3B0D18',
-    ink: '#2B1A1D',
-    muted: '#6B5358',
-    gold: '#B48A4A',
-    goldText: '#8A6530', // darker gold for text on ivory (readable contrast)
-    line: '#E3D3BC',
+    paper: '#FCF4F5', // very light burgundy tint
+    paperDeep: '#F6E4E8',
+    wine: '#7A2338',
+    wineDeep: '#571527',
+    ink: '#3A1A22',
+    muted: '#7A5660',
+    gold: '#BC9163',
+    goldText: '#885F36', // darker gold for small text (readable contrast)
+    line: '#ECD5DA',
   },
 } as const;
 

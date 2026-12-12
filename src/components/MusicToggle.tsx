@@ -8,10 +8,9 @@ export function MusicToggle({ playing, onToggle }: { playing: boolean; onToggle:
       onClick={onToggle}
       aria-pressed={playing}
       aria-label={playing ? 'Pause nasheed' : 'Play nasheed'}
-      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-wine/25 bg-paper/90 px-4 text-xs font-semibold text-wine shadow-lg shadow-wine/10 backdrop-blur transition-colors hover:bg-paper"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-30 inline-flex size-11 items-center justify-center rounded-full border border-wine/25 bg-paper/90 text-wine shadow-lg shadow-wine/10 backdrop-blur transition-colors hover:bg-paper"
     >
-      {playing ? <Pause size={15} aria-hidden="true" /> : <Music size={15} aria-hidden="true" />}
-      {playing ? 'Pause' : 'Nasheed'}
+      {playing ? <Pause size={17} aria-hidden="true" /> : <Music size={17} aria-hidden="true" />}
     </button>
   );
 }

@@ -22,7 +22,7 @@ function Unit({ value, label }: { value: string; label: string }) {
           </motion.span>
         </AnimatePresence>
       </span>
-      <span className="mt-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted">{label}</span>
+      <span className="mt-0.5 text-xs text-muted">{label}</span>
     </div>
   );
 }
@@ -34,8 +34,8 @@ export function CountdownStrip() {
   if (!event) return null;
 
   return (
-    <div className="rounded-2xl border border-gold/50 bg-gold/10 p-4">
-      <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-gold-text">
+    <div className="paper-card rounded-3xl p-5 text-center">
+      <p className="text-sm font-semibold text-gold-text">
         {expired ? 'The day is here' : `Counting down to the ${mainEvent.name}`}
       </p>
       <p className="mt-1 font-semibold text-ink">

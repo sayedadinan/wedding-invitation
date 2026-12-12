@@ -5,8 +5,6 @@ export type RsvpStatus = 'attending' | 'declined' | 'maybe';
 export interface RsvpPayload {
   status: RsvpStatus;
   count: number;
-  /** Meal id → quantity. Only meaningful when attending; must add up to `count`. */
-  meals: Record<string, number>;
   guestName: string | null;
 }
 
@@ -40,7 +38,7 @@ function createId(): string {
  * Resolves only when the backend confirms the row was written.
  * Exception: with no endpoint and demoMode on, it resolves without saving (for promo videos).
  */
-export async function submitRsvp({ status, count, meals, guestName }: RsvpPayload): Promise<void> {
+export async function submitRsvp({ status, count, guestName }: RsvpPayload): Promise<void> {
   const endpoint = wedding.rsvp.endpoint.trim();
   if (!endpoint) {
     if (wedding.rsvp.demoMode || import.meta.env.DEV) {
@@ -66,7 +64,6 @@ export async function submitRsvp({ status, count, meals, guestName }: RsvpPayloa
         guestName: guestName || 'Guest',
         status,
         count: attending ? count : 0,
-        meals: attending ? meals : {},
         website: '', // honeypot, must stay empty
       }),
       signal: controller.signal,
