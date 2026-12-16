@@ -103,15 +103,15 @@ export const wedding = {
   },
 
   theme: {
-    paper: '#FCF4F5', // very light burgundy tint
-    paperDeep: '#F6E4E8',
+    paper: '#FAECEF', // very light burgundy tint
+    paperDeep: '#F3D5DB',
     wine: '#7A2338',
     wineDeep: '#571527',
     ink: '#3A1A22',
     muted: '#7A5660',
     gold: '#BC9163',
     goldText: '#885F36', // darker gold for small text (readable contrast)
-    line: '#ECD5DA',
+    line: '#E9CBD2',
   },
 } as const;
 

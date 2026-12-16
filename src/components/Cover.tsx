@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { wedding } from '../config/wedding';
 import { ease } from '../lib/motion';
 import { Sparkles } from './Celebration';
-import { FloralCorner } from './Flora';
+import { FloralCorner, Lantern } from './Flora';
 
 /** The envelope opens by itself after this long. Tapping opens it straight away. */
 const AUTO_OPEN_MS = 2000;
@@ -121,6 +121,7 @@ export function Cover({ guestName, onBurst, onReveal, onDone }: CoverProps) {
       >
         <FloralCorner className="absolute -left-5 -top-5 w-44 sm:w-72" />
         <FloralCorner className="absolute -bottom-5 -right-5 w-44 rotate-180 sm:w-72" />
+        <Lantern cord={56} className="absolute right-[7%] top-0 w-16 sm:right-[12%] sm:w-24" />
 
         <motion.div
           className="relative mb-12 text-center"
