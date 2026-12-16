@@ -3,12 +3,9 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { wedding } from './config/wedding';
 import { getGuestName } from './lib/guestName';
 import { useAudio } from './hooks/useAudio';
-import { Poppers } from './components/Celebration';
 import { Cover } from './components/Cover';
 import { DateReveal } from './components/DateReveal';
-import { FloraDefs } from './components/Flora';
 import { Hero } from './components/Hero';
-import { Petals } from './components/Petals';
 import { InvitationMessage } from './components/InvitationMessage';
 import { Timeline } from './components/Timeline';
 import { Venue } from './components/Venue';
@@ -20,16 +17,14 @@ export default function App() {
   const guestName = useMemo(() => getGuestName(), []);
   const audio = useAudio(wedding.audio.src, wedding.audio.volume);
   const { play } = audio;
-  const [revealed, setRevealed] = useState(false); // the page is drawn behind the opening doors
-  const [opened, setOpened] = useState(false); // the opening scene is over
-  const [burst, setBurst] = useState(0);
+  const [opened, setOpened] = useState(false); // the cover has been opened; the page is drawn behind it as it fades
 
   // No scrolling until the invitation has opened.
   useEffect(() => {
     document.body.style.overflow = opened ? '' : 'hidden';
   }, [opened]);
 
-  // The envelope opens by itself, but browsers only allow sound after a touch:
+  // The cover opens by itself, but browsers only allow sound after a touch:
   // try straight away, then start the nasheed on the guest's first tap anywhere.
   useEffect(() => {
     const events = ['pointerup', 'touchend', 'keydown'] as const;
@@ -43,22 +38,17 @@ export default function App() {
     return stop;
   }, [play]);
 
-  const handleBurst = useCallback(() => setBurst(1), []);
-  const handleReveal = useCallback(() => {
+  const handleOpen = useCallback(() => {
     window.scrollTo(0, 0);
-    setRevealed(true);
+    setOpened(true);
   }, []);
-  const handleDone = useCallback(() => setOpened(true), []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <FloraDefs />
-      <AnimatePresence>{!opened && <Cover key="cover" guestName={guestName} onBurst={handleBurst} onReveal={handleReveal} onDone={handleDone} />}</AnimatePresence>
-      <Poppers burst={burst} />
+      <AnimatePresence>{!opened && <Cover key="cover" guestName={guestName} onOpen={handleOpen} />}</AnimatePresence>
 
-      {revealed && (
+      {opened && (
         <>
-          <Petals />
           <div id="top" />
           <main className="relative z-10">
             <Hero />

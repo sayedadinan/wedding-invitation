@@ -4,7 +4,6 @@ import { AlertCircle, Check, CircleHelp, Loader2, Pencil, X } from 'lucide-react
 import { wedding } from '../config/wedding';
 import { ease } from '../lib/motion';
 import { RsvpError, submitRsvp, type RsvpStatus } from '../lib/rsvp';
-import { Poppers, Sparkles } from './Celebration';
 import { CountdownStrip } from './CountdownStrip';
 import { Heading } from './Heading';
 import { Stepper } from './Stepper';
@@ -24,14 +23,14 @@ const STATUS_LABEL: Record<RsvpStatus, string> = {
 };
 
 const panel = {
-  initial: { opacity: 0, y: 10 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -6 },
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
   transition: { duration: 0.35, ease },
 };
 
 const primaryBtn =
-  'flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-wine px-6 font-semibold text-paper transition-colors hover:bg-wine-deep disabled:cursor-not-allowed disabled:opacity-45';
+  'flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-wine px-6 text-lg font-semibold text-paper transition-colors hover:bg-wine-deep disabled:cursor-not-allowed disabled:opacity-45';
 const ghostBtn =
   'flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-wine/40 px-6 text-sm font-semibold text-wine transition-colors hover:bg-wine/5';
 
@@ -47,7 +46,6 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
   const [count, setCount] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [burst, setBurst] = useState(0);
   const inFlight = useRef(false);
 
   const attending = status === 'attending';
@@ -66,7 +64,6 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
         guestName: cleanName || null,
       });
       setView('done');
-      if (attending) setBurst((b) => b + 1);
     } catch (err) {
       setError(err instanceof RsvpError ? err.message : 'Something went wrong. Please try again.');
     } finally {
@@ -90,8 +87,7 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
       <div className="mx-auto max-w-xl">
         <Heading id="rsvp-heading" title="Coming to celebrate with us?" />
 
-        <Poppers burst={burst} />
-        <div className="paper-card mt-8 rounded-3xl p-5 sm:p-7" aria-live="polite">
+        <div className="panel mt-10 rounded-2xl p-5 sm:p-7" aria-live="polite">
           <AnimatePresence mode="wait">
             {view === 'form' && (
               <motion.form
@@ -113,7 +109,7 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
                   maxLength={MAX_NAME}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-2 min-h-12 w-full rounded-xl border border-line bg-paper px-4 text-base text-ink placeholder:text-muted/60 focus:border-wine"
+                  className="mt-2 min-h-12 w-full rounded-xl border border-line bg-paper-deep/60 px-4 text-base text-ink placeholder:text-muted/60 focus:border-wine"
                   placeholder="So the family knows who replied"
                 />
 
@@ -126,7 +122,7 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
                         <label
                           key={value}
                           className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border px-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine ${
-                            selected ? 'border-wine bg-wine text-paper' : 'border-line bg-paper text-ink hover:border-wine/40'
+                            selected ? 'border-wine bg-wine text-paper' : 'border-line bg-paper-deep/40 text-ink hover:border-wine/40'
                           }`}
                         >
                           <input
@@ -134,10 +130,7 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
                             name="attendance"
                             value={value}
                             checked={selected}
-                            onChange={() => {
-                              setStatus(value);
-                              if (value === 'attending' && status !== 'attending') setBurst((b) => b + 1);
-                            }}
+                            onChange={() => setStatus(value)}
                             className="sr-only"
                           />
                           <span
@@ -185,7 +178,7 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
 
             {view === 'review' && (
               <motion.div key="review" {...panel}>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold-text">Please check</p>
+                <p className="caps text-sm text-gold-text">Please check</p>
                 <div className="mt-3">{summary}</div>
 
                 {error && (
@@ -214,45 +207,23 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
 
             {view === 'done' && status && (
               <motion.div key="done" {...panel} className="text-center">
-                <span className="relative mx-auto block size-14">
-                  {status === 'attending' && <Sparkles />}
-                  <motion.span
-                    initial={{ scale: 0.6, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                    className="relative flex size-14 items-center justify-center rounded-full bg-wine text-paper"
-                  >
-                    {status === 'attending' && (
-                      <motion.span
-                        className="absolute inset-0 rounded-full border-2 border-gold"
-                        initial={{ scale: 1, opacity: 0.8 }}
-                        animate={{ scale: 1.9, opacity: 0 }}
-                        transition={{ duration: 1.1, delay: 0.15, ease: 'easeOut' }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <Check size={26} aria-hidden="true" />
-                  </motion.span>
+                <span className="mx-auto flex size-14 items-center justify-center rounded-full border border-wine/60 text-wine">
+                  <Check size={24} strokeWidth={1.5} aria-hidden="true" />
                 </span>
-                <p className="mt-5 font-display text-3xl text-ink">
+                <p className="names mt-5 text-[2.6rem] leading-tight text-wine">
                   {status === 'attending' ? 'Alhamdulillah! See you there.' : 'Thank you for letting us know.'}
                 </p>
-                <p className="mt-2 text-muted">
+                <p className="mt-2 font-display text-lg italic text-muted">
                   {status === 'attending' && wedding.invitation.closing}
                   {status === 'declined' && 'You will be in our thoughts and duas.'}
                   {status === 'maybe' && 'Please update your response when you know.'}
                 </p>
                 {status !== 'declined' && (
-                  <motion.div
-                    className="mt-6 text-left"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.4, ease }}
-                  >
+                  <div className="mt-6">
                     <CountdownStrip />
-                  </motion.div>
+                  </div>
                 )}
-                <div className="mt-6 rounded-2xl bg-paper px-4 py-2">{summary}</div>
+                <div className="mt-6 rounded-2xl bg-paper-deep/60 px-4 py-2">{summary}</div>
                 <button type="button" onClick={() => setView('form')} className={`${ghostBtn} mt-6`}>
                   <Pencil size={15} aria-hidden="true" /> Change my response
                 </button>
@@ -261,7 +232,7 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
           </AnimatePresence>
         </div>
 
-        <p className="mt-6 text-xs leading-relaxed text-muted">
+        <p className="mx-auto mt-6 max-w-sm text-center font-display text-sm italic leading-relaxed text-muted">
           Your name and attendance are recorded only to help the family plan the wedding. They are not
           shown to other guests.
         </p>

@@ -1,93 +1,40 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { wedding } from '../config/wedding';
-import { ease } from '../lib/motion';
-import { Sparkles } from './Celebration';
-import { FloralCorner, Lantern } from './Flora';
+import { FloralSpray } from './LineFlora';
 
-/** The envelope opens by itself after this long. Tapping opens it straight away. */
-const AUTO_OPEN_MS = 2000;
-
-// Moments in the opening, in ms after it starts. Slow on purpose, so everyone can follow it.
-const BURST_AT = 600; // the seal gives way and the poppers go off
-const REVEAL_AT = 5000; // the risen card and envelope melt into the page
-const DONE_AT = 6500;
+/** The cover opens by itself after this long. Tapping opens it straight away. */
+const AUTO_OPEN_MS = 4000;
 
 interface CoverProps {
   guestName: string | null;
-  /** The seal breaks: time for the poppers. */
-  onBurst: () => void;
-  /** The page should be drawn now: the envelope is about to fade into it. */
-  onReveal: () => void;
-  onDone: () => void;
+  /** Draw the page now and remove the cover; it fades away slowly on its own. */
+  onOpen: () => void;
 }
 
-/** Half of the wax seal, so it can crack down the middle. */
-function SealHalf({ side, text, broken }: { side: 'left' | 'right'; text: string; broken: boolean }) {
-  const left = side === 'left';
-  return (
-    <motion.span
-      className="absolute inset-0"
-      style={{
-        clipPath: left
-          ? 'polygon(0 0, 52% 0, 45% 22%, 55% 42%, 46% 62%, 54% 82%, 48% 100%, 0 100%)'
-          : 'polygon(52% 0, 100% 0, 100% 100%, 48% 100%, 54% 82%, 46% 62%, 55% 42%, 45% 22%)',
-      }}
-      animate={
-        broken
-          ? { x: left ? [0, -5, -90] : [0, 5, 90], y: [0, 0, 150], rotate: left ? [0, -6, -120] : [0, 6, 120], opacity: [1, 1, 0] }
-          : {}
-      }
-      transition={{ duration: 1.8, times: [0, 0.35, 1], ease: 'easeIn' }}
-    >
-      <svg viewBox="0 0 100 100" className="size-full" aria-hidden="true">
-        <path
-          d="M50 3C62 1 70 9 79 14 90 19 96 29 95 41 94 50 99 58 94 68 89 79 80 82 72 90 63 98 53 95 44 97 32 98 24 90 16 83 7 76 6 66 4 55 2 44 6 35 12 26 18 16 27 13 35 7 40 4 45 4 50 3Z"
-          fill="var(--c-wine)"
-        />
-        <circle cx="50" cy="50" r="35" fill="var(--c-wineDeep)" opacity=".5" />
-        <circle cx="50" cy="50" r="35" fill="none" stroke="#C4788A" strokeWidth="1.5" opacity=".8" />
-        <path d="M18 34C25 20 38 12 54 12" fill="none" stroke="#fff" strokeOpacity=".3" strokeWidth="4" strokeLinecap="round" />
-        <text x="49" y="62" textAnchor="middle" fontSize="36" fill="#F6DDD9" style={{ fontFamily: 'var(--font-names)' }}>
-          {text}
-        </text>
-      </svg>
-    </motion.span>
-  );
-}
+const fade = (delay: number) => ({
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: { duration: 1.4, delay, ease: 'easeOut' as const },
+});
 
 /**
- * The opening scene. A sealed envelope turns into view, the seal cracks on its own with a
- * shower of poppers, the flap lifts, the card rises, and the scene melts into the invitation.
+ * The opening card: the couple's initials as a monogram with a spray of line flowers,
+ * like the first scene of the reference. It simply fades into the invitation.
  */
-export function Cover({ guestName, onBurst, onReveal, onDone }: CoverProps) {
-  const reduce = useReducedMotion();
-  const [opening, setOpening] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+export function Cover({ guestName, onOpen }: CoverProps) {
   const started = useRef(false);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const { bride, groom } = wedding.couple;
-  const initials = `${bride.split(' ').pop()?.[0] ?? ''}${groom[0]}`;
+  const first = bride.split(' ').pop()?.[0] ?? '';
+  const second = groom[0] ?? '';
 
   const open = useCallback(() => {
     if (started.current) return;
     started.current = true;
-    if (reduce) {
-      onReveal();
-      onDone();
-      return;
-    }
-    const at = (ms: number, run: () => void) => timers.current.push(setTimeout(run, ms));
-    setOpening(true);
-    at(BURST_AT, onBurst);
-    at(REVEAL_AT, () => {
-      onReveal();
-      setLeaving(true);
-    });
-    at(DONE_AT, onDone);
-  }, [onBurst, onDone, onReveal, reduce]);
+    onOpen();
+  }, [onOpen]);
 
-  // Count down only while the page is actually on screen, so nobody misses the opening.
+  // Count down only while the page is actually on screen, so nobody misses the cover.
   const latestOpen = useRef(open);
   latestOpen.current = open;
   useEffect(() => {
@@ -101,137 +48,44 @@ export function Cover({ guestName, onBurst, onReveal, onDone }: CoverProps) {
     return () => {
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', arm);
-      timers.current.forEach(clearTimeout);
-      timers.current = [];
-      started.current = false;
     };
   }, []);
 
   return (
     <motion.section
-      className="fixed inset-0 z-40 overflow-hidden"
+      className="velvet fixed inset-0 z-40 overflow-hidden"
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 1.2, ease: 'easeInOut' }}
       aria-label="Invitation cover"
     >
-      <motion.div
-        className="paper-bg absolute inset-0 flex flex-col items-center justify-center px-6"
-        animate={leaving ? { opacity: 0, scale: 1.12 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: 1.4, ease: 'easeInOut' }}
+      <button
+        type="button"
+        onClick={open}
+        aria-label={`Open the wedding invitation of ${bride} and ${groom}`}
+        className="flex size-full cursor-pointer flex-col items-center justify-center px-6 text-center"
       >
-        <FloralCorner className="absolute -left-5 -top-5 w-44 sm:w-72" />
-        <FloralCorner className="absolute -bottom-5 -right-5 w-44 rotate-180 sm:w-72" />
-        <Lantern cord={56} className="absolute right-[7%] top-0 w-16 sm:right-[12%] sm:w-24" />
+        <motion.p {...fade(0.2)} className="caps text-xs text-gold-text">
+          Wedding invitation
+        </motion.p>
 
-        <motion.div
-          className="relative mb-12 text-center"
-          initial={{ opacity: 0, y: 14 }}
-          animate={opening ? { opacity: 0, y: -14 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-        >
-          <p className="text-sm font-semibold text-gold-text">Wedding invitation</p>
-          <p className="mt-2 break-words font-display text-3xl font-light text-wine">
+        {/* Monogram: two light serif initials set on a diagonal, a flower spray behind them */}
+        <motion.span {...fade(0.5)} className="relative my-8 block h-[15rem] w-[15rem] sm:h-[17.5rem] sm:w-[17.5rem]" aria-hidden="true">
+          <FloralSpray className="absolute -right-16 -top-10 w-[13rem] -scale-x-100 opacity-75 sm:w-[15rem]" />
+          <span className="absolute left-[6%] top-0 font-display text-[9.5rem] font-light leading-none text-wine sm:text-[11rem]">
+            {first}
+          </span>
+          <span className="absolute bottom-0 right-[6%] font-display text-[9.5rem] font-light leading-none text-wine sm:text-[11rem]">
+            {second}
+          </span>
+        </motion.span>
+
+        <motion.span {...fade(0.9)} className="block">
+          <span className="block break-words font-display text-2xl italic text-ink">
             {guestName ? `For ${guestName}` : 'A letter for you'}
-          </p>
-        </motion.div>
-
-        <div className="relative [perspective:1000px]">
-          {/* Light that pours out when the seal breaks */}
-          <motion.span
-            className="light-rays pointer-events-none absolute left-1/2 top-1/2 -ml-[21rem] -mt-[21rem] size-[42rem]"
-            initial={{ opacity: 0, scale: 0.2 }}
-            animate={opening ? { opacity: [0, 1, 0.75, 0], scale: [0.2, 1, 1.15, 1.3], rotate: [0, 30, 60, 80] } : { opacity: 0, scale: 0.2 }}
-            transition={{ duration: 5.6, delay: 0.5, times: [0, 0.25, 0.75, 1] }}
-            aria-hidden="true"
-          />
-
-          <motion.button
-            type="button"
-            onClick={open}
-            aria-label={`Open the wedding invitation of ${bride} and ${groom}`}
-            className="relative block aspect-[3/2] w-[min(82vw,22rem)] cursor-pointer [perspective:1100px]"
-            initial={{ opacity: 0, y: 120, scale: 0.35, rotateY: -200, rotateX: 25 }}
-            animate={
-              opening
-                ? { opacity: 1, y: 60, scale: 1, rotateX: 8, rotateY: 0 }
-                : { opacity: 1, y: 0, scale: 1, rotateY: [-200, 14, -9, 0], rotateX: [25, -6, 5, 0] }
-            }
-            transition={
-              opening
-                ? { duration: 1.6, ease: 'easeInOut' }
-                : {
-                    duration: 1.1,
-                    ease,
-                    rotateY: { duration: 1.9, times: [0, 0.55, 0.8, 1], ease: 'easeInOut' },
-                    rotateX: { duration: 1.9, times: [0, 0.55, 0.8, 1], ease: 'easeInOut' },
-                  }
-            }
-          >
-            {/* Inside of the envelope */}
-            <span className="absolute inset-0 rounded-lg bg-[#D9A3AF] shadow-2xl shadow-wine/25" />
-
-            {/* The card */}
-            <motion.span
-              className="absolute inset-x-[5%] bottom-[4%] top-[5%] z-[2] flex flex-col items-center justify-center rounded-md border border-gold/40 bg-[#FFFCFB] shadow-md"
-              animate={opening ? { y: '-72%' } : { y: 0 }}
-              transition={{ duration: 2, delay: 2.5, ease: [0.4, 0, 0.2, 1] }}
-            >
-              <span className="absolute inset-2 rounded-sm border border-gold/30" />
-              <span className="names text-[2.5rem] leading-none text-wine">{bride}</span>
-              <span className="font-display text-sm italic text-gold-text">with</span>
-              <span className="names text-[2.5rem] leading-none text-wine">{groom}</span>
-              <span className="h-[14%]" />
-            </motion.span>
-
-            {/* Front pocket */}
-            <svg viewBox="0 0 300 200" className="absolute inset-0 z-[3] size-full" aria-hidden="true">
-              <path d="M0 8Q0 2 5 4L146 108 0 200Z" fill="#EBC3CC" />
-              <path d="M300 8Q300 2 295 4L154 108 300 200Z" fill="#EBC3CC" />
-              <path d="M6 200Q0 200 3 195L140 98Q150 91 160 98L297 195Q300 200 294 200Z" fill="#F3D4DB" stroke="#fff" strokeOpacity=".7" />
-            </svg>
-
-            {/* Flap: swings up, then sits behind the card */}
-            <motion.span
-              className="absolute inset-x-0 top-0 block h-[66%] origin-top"
-              initial={{ rotateX: 0, zIndex: 4 }}
-              animate={opening ? { rotateX: 180, zIndex: [4, 4, 1, 1] } : { rotateX: 0, zIndex: 4 }}
-              transition={{
-                rotateX: { duration: 1.7, delay: 1.1, ease: 'easeInOut' },
-                zIndex: { duration: 1.7, delay: 1.1, times: [0, 0.49, 0.5, 1] },
-              }}
-            >
-              <svg viewBox="0 0 300 132" className="size-full overflow-visible drop-shadow-[0_3px_5px_rgba(87,21,39,0.22)]" aria-hidden="true">
-                <path d="M5 0H295Q302 2 296 7L160 126Q150 135 140 126L4 7Q-2 2 5 0Z" fill="#F0CBD3" />
-                <path d="M22 8H278L156 115Q150 120 144 115Z" fill="none" stroke="var(--c-gold)" strokeOpacity=".65" />
-              </svg>
-            </motion.span>
-
-            {/* Wax seal, with a gold ring that closes as the moment comes */}
-            <span className="absolute left-1/2 top-[62%] z-[5] -ml-10 -mt-10 block size-20">
-              <svg viewBox="0 0 120 120" className="absolute -inset-3 -rotate-90" aria-hidden="true">
-                <motion.circle
-                  cx="60"
-                  cy="60"
-                  r="55"
-                  fill="none"
-                  stroke="var(--c-gold)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 1 }}
-                  animate={opening ? { opacity: 0, scale: 1.7 } : { pathLength: 1 }}
-                  style={{ transformOrigin: '60px 60px' }}
-                  transition={{ duration: opening ? 0.5 : (AUTO_OPEN_MS - 500) / 1000, delay: opening ? 0 : 0.5, ease: 'easeInOut' }}
-                />
-              </svg>
-              <SealHalf side="left" text={initials} broken={opening} />
-              <SealHalf side="right" text={initials} broken={opening} />
-              {opening && <Sparkles count={22} />}
-            </span>
-          </motion.button>
-        </div>
-
-        <p className="mt-12 h-5" />
-      </motion.div>
+          </span>
+          <span className="caps mt-6 inline-block border-b border-wine/40 pb-1 text-[0.7rem] text-gold-text">Tap to open</span>
+        </motion.span>
+      </button>
     </motion.section>
   );
 }

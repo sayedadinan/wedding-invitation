@@ -7,7 +7,7 @@ import { mapsLink, phoneLinks } from '../lib/links';
 import { ease } from '../lib/motion';
 import { Heading } from './Heading';
 import { Reveal } from './Reveal';
-import { RouteArt } from './RouteArt';
+import { Blossom } from './LineFlora';
 
 const secondaryBtn =
   'inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-wine/40 px-3 text-[0.8rem] font-semibold text-wine transition-colors hover:bg-wine/5';
@@ -33,10 +33,10 @@ export function Venue() {
       <div className="mx-auto max-w-xl">
         <Heading id="venue-heading" title="How to reach us" />
 
-        <Reveal className="paper-card mt-8 rounded-3xl p-5 text-center sm:p-6">
-          <RouteArt />
-          <h3 className="mt-5 font-display text-[1.7rem] leading-tight text-wine">{mainEvent.venueName}</h3>
-          <address className="mt-2 not-italic leading-relaxed text-muted">{mainEvent.address}</address>
+        <Reveal className="panel mt-10 rounded-2xl p-5 text-center sm:p-7">
+          <Blossom className="mx-auto w-12 opacity-80" />
+          <h3 className="caps mt-5 text-lg leading-snug text-wine">{mainEvent.venueName}</h3>
+          <address className="mt-2 font-display text-lg italic leading-relaxed text-muted">{mainEvent.address}</address>
           <button type="button" onClick={copyAddress} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-wine">
             {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
             <span aria-live="polite">{copied ? 'Address copied' : 'Copy address'}</span>
@@ -46,7 +46,7 @@ export function Venue() {
             href={mapsLink(mainEvent)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-wine px-6 font-semibold text-paper transition-colors hover:bg-wine-deep"
+            className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-wine px-6 text-lg font-semibold text-paper transition-colors hover:bg-wine-deep"
           >
             <Navigation size={18} aria-hidden="true" />
             Get directions
@@ -86,7 +86,7 @@ export function Venue() {
                 transition={{ duration: 0.3, ease }}
                 className="overflow-hidden"
               >
-                <div className="mt-3 grid gap-2 rounded-2xl bg-paper p-3">
+                <div className="mt-3 grid gap-2 rounded-2xl bg-paper-deep/70 p-3">
                   {phones.map(({ name, phone, href }) => (
                     <a key={href} href={href} className={secondaryBtn}>
                       <Phone size={15} aria-hidden="true" />
@@ -106,7 +106,7 @@ export function Venue() {
                 transition={{ duration: 0.3, ease }}
                 className="overflow-hidden"
               >
-                <div className="mt-3 grid gap-2 rounded-2xl bg-paper p-3">
+                <div className="mt-3 grid gap-2 rounded-2xl bg-paper-deep/70 p-3">
                   {google && (
                     <a href={google} target="_blank" rel="noopener noreferrer" className={secondaryBtn}>
                       Google Calendar <span className="font-normal text-muted">· Android</span>

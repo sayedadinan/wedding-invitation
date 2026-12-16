@@ -103,15 +103,16 @@ export const wedding = {
   },
 
   theme: {
-    paper: '#FAECEF', // very light burgundy tint
-    paperDeep: '#F3D5DB',
-    wine: '#7A2338',
-    wineDeep: '#571527',
-    ink: '#3A1A22',
-    muted: '#7A5660',
-    gold: '#BC9163',
-    goldText: '#885F36', // darker gold for small text (readable contrast)
-    line: '#E9CBD2',
+    // Design 2: navy velvet and rose gold (from the reference video). Names kept so every component still works.
+    paper: '#212445', // navy background
+    paperDeep: '#191B38', // darker navy for inset boxes
+    wine: '#DDBFB6', // rose gold: names, headings, buttons
+    wineDeep: '#EBD3CB', // lighter rose gold (button hover)
+    ink: '#F1E6E2', // main text
+    muted: '#B3A8B8', // soft text
+    gold: '#C9A69A', // line art
+    goldText: '#D7B9AF', // small rose-gold text
+    line: '#3F4170', // hairlines
   },
 } as const;
 
