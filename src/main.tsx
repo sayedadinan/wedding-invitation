@@ -1,13 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import { wedding } from './config/wedding';
+import { applyTheme, pickTheme } from './lib/theme';
 import './index.css';
 
-// Apply theme colours from the config as CSS variables.
-for (const [key, value] of Object.entries(wedding.theme)) {
-  document.documentElement.style.setProperty(`--c-${key}`, value);
-}
+// Colours: the theme named in the link (?theme=green / ?theme=pink), otherwise the default.
+applyTheme(pickTheme());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

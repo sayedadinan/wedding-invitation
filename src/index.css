@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Design 2: navy velvet + rose gold. Colours come from src/config/wedding.ts (applied in main.tsx); these are fallbacks. */
+/* Design 2. Colours come from src/config/wedding.ts (applied by lib/theme.ts, ?theme=navy|green|pink); these are the navy fallbacks. */
 :root {
   --c-paper: #212445;
   --c-paperDeep: #191b38;
@@ -11,6 +11,8 @@
   --c-gold: #c9a69a;
   --c-goldText: #d7b9af;
   --c-line: #3f4170;
+  --c-vignette: rgb(9 10 26 / 0.6);
+  --c-glass: rgb(255 255 255 / 0.025);
 }
 
 @theme inline {
@@ -58,7 +60,7 @@ body::before,
 .velvet {
   background-color: var(--c-paper);
   background-image:
-    radial-gradient(120% 85% at 50% 38%, transparent 45%, rgb(9 10 26 / 0.6) 100%),
+    radial-gradient(120% 85% at 50% 38%, transparent 45%, var(--c-vignette) 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -158,8 +160,8 @@ body::before,
 
 /* A quiet box: a hairline of rose gold on a touch of light. */
 .panel {
-  border: 1px solid rgb(221 191 182 / 0.28);
-  background: rgb(255 255 255 / 0.025);
+  border: 1px solid color-mix(in srgb, var(--c-wine) 28%, transparent);
+  background: var(--c-glass);
 }
 
 :focus-visible {
@@ -169,7 +171,7 @@ body::before,
 }
 
 ::selection {
-  background: rgb(221 191 182 / 0.35);
+  background: color-mix(in srgb, var(--c-wine) 35%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

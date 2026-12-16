@@ -7,6 +7,8 @@
  * ─────────────────────────────────────────────────────────────
  */
 
+export type ThemeName = 'navy' | 'green' | 'pink';
+
 export interface WeddingEvent {
   id: string;
   name: string;
@@ -102,17 +104,54 @@ export const wedding = {
     volume: 0.5,
   },
 
-  theme: {
-    // Design 2: navy velvet and rose gold (from the reference video). Names kept so every component still works.
-    paper: '#212445', // navy background
-    paperDeep: '#191B38', // darker navy for inset boxes
-    wine: '#DDBFB6', // rose gold: names, headings, buttons
-    wineDeep: '#EBD3CB', // lighter rose gold (button hover)
-    ink: '#F1E6E2', // main text
-    muted: '#B3A8B8', // soft text
-    gold: '#C9A69A', // line art
-    goldText: '#D7B9AF', // small rose-gold text
-    line: '#3F4170', // hairlines
+  /**
+   * Colour themes. Guests see `defaultTheme`; add ?theme=green or ?theme=pink to a link to show another
+   * (works together with ?name=…). Every theme fills the same slots, so the whole page follows.
+   */
+  defaultTheme: 'navy' as ThemeName,
+  themes: {
+    // Navy velvet and rose gold (from the reference video).
+    navy: {
+      paper: '#212445', // background
+      paperDeep: '#191B38', // inset boxes
+      wine: '#DDBFB6', // accent: names, headings, buttons
+      wineDeep: '#EBD3CB', // button hover
+      ink: '#F1E6E2', // main text
+      muted: '#B3A8B8', // soft text
+      gold: '#C9A69A', // line art
+      goldText: '#D7B9AF', // small accent text
+      line: '#3F4170', // hairlines
+      vignette: 'rgb(9 10 26 / 0.6)', // darker edges of the page
+      glass: 'rgb(255 255 255 / 0.025)', // fill of the quiet boxes
+    },
+    // Deep emerald and soft gold.
+    green: {
+      paper: '#0F3B2F',
+      paperDeep: '#0A2D24',
+      wine: '#DCC390',
+      wineDeep: '#EAD6AC',
+      ink: '#F2EDE0',
+      muted: '#B4C4B9',
+      gold: '#C9AE7A',
+      goldText: '#D9C192',
+      line: '#2B5B4B',
+      vignette: 'rgb(3 20 15 / 0.6)',
+      glass: 'rgb(255 255 255 / 0.03)',
+    },
+    // The earlier blush, wine and gold (design 1's colours).
+    pink: {
+      paper: '#FAECEF',
+      paperDeep: '#F3D5DB',
+      wine: '#7A2338',
+      wineDeep: '#571527',
+      ink: '#3A1A22',
+      muted: '#7A5660',
+      gold: '#BC9163',
+      goldText: '#885F36',
+      line: '#E9CBD2',
+      vignette: 'rgb(222 170 182 / 0.45)',
+      glass: 'rgb(255 255 255 / 0.6)',
+    },
   },
 } as const;
 

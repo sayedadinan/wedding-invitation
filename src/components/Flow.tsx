@@ -73,7 +73,7 @@ export function Flow() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6 }}
-            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex min-h-11 -translate-x-1/2 flex-col items-center rounded-full border border-wine/20 bg-paper/90 px-5 py-1.5 text-gold-text shadow-lg shadow-black/20 backdrop-blur-sm"
+            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex min-h-11 -translate-x-1/2 flex-col items-center rounded-full border border-wine/20 bg-paper/90 px-5 py-1.5 text-gold-text shadow-lg shadow-ink/10 backdrop-blur-sm"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
