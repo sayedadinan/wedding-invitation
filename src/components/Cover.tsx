@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { wedding } from '../config/wedding';
 import { FloralSpray } from './LineFlora';
 
 /** The cover opens by itself after this long. Tapping opens it straight away. */
-const AUTO_OPEN_MS = 4000;
+const AUTO_OPEN_MS = 7500;
 
 interface CoverProps {
   guestName: string | null;
@@ -20,10 +20,20 @@ const fade = (delay: number) => ({
 
 /**
  * The opening card: the couple's initials as a monogram with a spray of line flowers,
- * like the first scene of the reference. It simply fades into the invitation.
+ * like the first scene of the reference: the letters are written and the flowers draw themselves.
+ * A tap (or a few seconds) and it fades into the invitation.
  */
 export function Cover({ guestName, onOpen }: CoverProps) {
   const started = useRef(false);
+  // Write the monogram only once its font has arrived, so the pen follows the real letter shapes.
+  const [fontsReady, setFontsReady] = useState(false);
+  useEffect(() => {
+    let done = false;
+    const ready = () => !done && setFontsReady((done = true));
+    document.fonts?.ready.then(ready);
+    const fallback = setTimeout(ready, 1500);
+    return () => clearTimeout(fallback);
+  }, []);
   const { bride, groom } = wedding.couple;
   const first = bride.split(' ').pop()?.[0] ?? '';
   const second = groom[0] ?? '';
@@ -68,21 +78,27 @@ export function Cover({ guestName, onOpen }: CoverProps) {
           Wedding invitation
         </motion.p>
 
-        {/* Monogram: two light serif initials set on a diagonal, a flower spray behind them */}
-        <motion.span {...fade(0.5)} className="relative my-8 block h-[15rem] w-[15rem] sm:h-[17.5rem] sm:w-[17.5rem]" aria-hidden="true">
-          <FloralSpray className="absolute -right-16 -top-10 w-[13rem] -scale-x-100 opacity-75 sm:w-[15rem]" />
-          <span className="absolute left-[6%] top-0 font-display text-[9.5rem] font-light leading-none text-wine sm:text-[11rem]">
-            {first}
-          </span>
-          <span className="absolute bottom-0 right-[6%] font-display text-[9.5rem] font-light leading-none text-wine sm:text-[11rem]">
-            {second}
-          </span>
-        </motion.span>
+        {/* Monogram: two light serif initials written stroke by stroke on a diagonal, a flower spray growing behind them */}
+        <span className="relative my-8 block size-[15rem] sm:size-[17.5rem]" aria-hidden="true">
+          <FloralSpray now delay={0.5} className="absolute -right-16 -top-10 w-[13rem] -scale-x-100 opacity-80 sm:w-[15rem]" />
+          {fontsReady && (
+            <svg viewBox="0 0 270 270" className="absolute inset-0 size-full overflow-visible text-wine">
+              <text x="14" y="150" fontSize="172" fontWeight="300" className="write font-display" style={{ '--d': '0.3s' } as CSSProperties}>
+                {first}
+              </text>
+              <text x="128" y="262" fontSize="172" fontWeight="300" className="write font-display" style={{ '--d': '1.1s' } as CSSProperties}>
+                {second}
+              </text>
+            </svg>
+          )}
+        </span>
 
-        <motion.span {...fade(0.9)} className="block">
+        <motion.span {...fade(3)} className="block">
           <span className="block break-words font-display text-2xl italic text-ink">
             {guestName ? `For ${guestName}` : 'A letter for you'}
           </span>
+        </motion.span>
+        <motion.span {...fade(3.6)} className="block">
           <span className="caps mt-6 inline-block border-b border-wine/40 pb-1 text-[0.7rem] text-gold-text">Tap to open</span>
         </motion.span>
       </button>

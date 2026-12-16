@@ -29,8 +29,8 @@ export function Venue() {
   }
 
   return (
-    <section className="px-6 py-16 sm:px-12" aria-labelledby="venue-heading">
-      <div className="mx-auto max-w-xl">
+    <section id="venue" className="flex min-h-svh flex-col justify-center px-6 py-20 sm:px-12" aria-labelledby="venue-heading">
+      <div className="mx-auto w-full max-w-xl">
         <Heading id="venue-heading" title="How to reach us" />
 
         <Reveal className="panel mt-10 rounded-2xl p-5 text-center sm:p-7">

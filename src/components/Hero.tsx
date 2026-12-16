@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
 import { wedding } from '../config/wedding';
 import { Divider, FloralSpray } from './LineFlora';
 
@@ -9,18 +8,28 @@ const fade = (delay: number) => ({
   transition: { duration: 1.4, delay, ease: 'easeOut' as const },
 });
 
+/** A name that appears as if it were being written, left to right. */
+function WrittenName({ children, delay }: { children: string; delay: number }) {
+  return (
+    <motion.span
+      className="names block whitespace-nowrap text-[clamp(3rem,15vw,5rem)] leading-[1] text-wine"
+      initial={{ clipPath: 'inset(-25% 100% -25% -5%)' }}
+      animate={{ clipPath: 'inset(-25% -5% -25% -5%)' }}
+      transition={{ duration: 1.6, delay, ease: 'easeInOut' }}
+    >
+      {children}
+    </motion.span>
+  );
+}
+
 /** Bismillah and the couple's names, between two sprays of line flowers. */
 export function Hero() {
   const { couple, invitation } = wedding;
 
   return (
-    <section className="relative flex min-h-svh items-center justify-center overflow-hidden px-6 py-16" aria-labelledby="hero-heading">
-      <motion.div {...fade(0)} className="absolute -left-6 -top-6 w-48 sm:w-80">
-        <FloralSpray />
-      </motion.div>
-      <motion.div {...fade(0.2)} className="absolute -bottom-6 -right-6 w-48 rotate-180 sm:w-80">
-        <FloralSpray />
-      </motion.div>
+    <section id="names" className="relative flex min-h-svh items-center justify-center overflow-hidden px-6 py-16" aria-labelledby="hero-heading">
+      <FloralSpray now delay={0.2} className="absolute -left-6 -top-6 w-48 sm:w-80" />
+      <FloralSpray now delay={1.2} className="absolute -bottom-6 -right-6 w-48 rotate-180 sm:w-80" />
 
       <div className="relative w-full max-w-md text-center">
         <motion.p
@@ -39,19 +48,15 @@ export function Hero() {
           {invitation.bismillahMeaning[1]}
         </motion.p>
 
-        <motion.h1 {...fade(0.8)} id="hero-heading" className="mt-10">
-          <span className="names block whitespace-nowrap text-[clamp(3rem,15vw,5rem)] leading-[1] text-wine">{couple.bride}</span>
-          <span className="caps my-3 block text-xs text-gold-text">with</span>
-          <span className="names block whitespace-nowrap text-[clamp(3rem,15vw,5rem)] leading-[1] text-wine">{couple.groom}</span>
-        </motion.h1>
+        <h1 id="hero-heading" className="mt-10">
+          <WrittenName delay={0.9}>{couple.bride}</WrittenName>
+          <motion.span {...fade(2.3)} className="caps my-3 block text-xs text-gold-text">
+            with
+          </motion.span>
+          <WrittenName delay={2.6}>{couple.groom}</WrittenName>
+        </h1>
 
-        <motion.div {...fade(1.3)}>
-          <Divider className="mt-8" />
-          <a href="#invitation" className="caps mt-5 inline-flex min-h-11 flex-col items-center text-[0.7rem] text-gold-text">
-            Read the invitation
-            <ChevronDown size={18} strokeWidth={1.25} className="mt-1" aria-hidden="true" />
-          </a>
-        </motion.div>
+        <Divider now delay={3.6} className="mt-8" />
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ export function InvitationMessage() {
   const { invitation, couple } = wedding;
 
   return (
-    <section id="invitation" className="scroll-mt-4 px-6 py-20 sm:px-12" aria-label="The invitation">
+    <section id="invitation" className="flex min-h-svh flex-col justify-center px-6 py-20 sm:px-12" aria-label="The invitation">
       <div className="mx-auto max-w-lg text-center">
         <Reveal>
           <p className="caps text-xl text-wine">{invitation.host}</p>

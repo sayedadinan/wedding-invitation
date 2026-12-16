@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { wedding, type WeddingEvent } from '../config/wedding';
 import { formatEventDate } from '../lib/date';
 import { Heading } from './Heading';
-import { Divider } from './LineFlora';
+import { Divider, FloralSpray } from './LineFlora';
 import { Reveal } from './Reveal';
 
 function timeLabel(event: WeddingEvent, start: string) {
@@ -16,8 +16,9 @@ export function Timeline() {
   const events = [...wedding.events].sort((a, b) => Date.parse(a.dateTime) - Date.parse(b.dateTime));
 
   return (
-    <section className="px-6 py-20 sm:px-12" aria-labelledby="plan-heading">
-      <div className="mx-auto max-w-xl">
+    <section id="celebration" className="relative flex min-h-svh flex-col justify-center overflow-hidden px-6 py-20 sm:px-12" aria-labelledby="plan-heading">
+      <FloralSpray className="absolute -bottom-6 -left-6 w-40 -scale-y-100 opacity-90 sm:w-72" />
+      <div className="relative mx-auto w-full max-w-xl">
         <Heading id="plan-heading" title="The celebration" />
 
         <ol className="mt-12 text-center">

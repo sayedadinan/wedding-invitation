@@ -12,6 +12,7 @@ import { Venue } from './components/Venue';
 import { Rsvp } from './components/Rsvp';
 import { Closing } from './components/Closing';
 import { MusicToggle } from './components/MusicToggle';
+import { Drifters, Flow } from './components/Flow';
 
 export default function App() {
   const guestName = useMemo(() => getGuestName(), []);
@@ -45,6 +46,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Drifters />
       <AnimatePresence>{!opened && <Cover key="cover" guestName={guestName} onOpen={handleOpen} />}</AnimatePresence>
 
       {opened && (
@@ -59,6 +61,7 @@ export default function App() {
             <Rsvp guestName={guestName} />
           </main>
           <Closing />
+          <Flow />
           {audio.available && <MusicToggle playing={audio.playing} onToggle={audio.toggle} />}
         </>
       )}

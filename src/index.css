@@ -78,10 +78,83 @@ body::before,
   letter-spacing: 0.24em;
 }
 
-/* Line art keeps the same fine stroke at every size. */
-.lineart * {
-  vector-effect: non-scaling-stroke;
+/* Line art draws itself in, like a pen: every line has pathLength 1, hidden by a dash, then revealed.
+   Groups wait for their turn with --o (stems, then leaves, then flowers); --draw-delay shifts the whole drawing. */
+.draw-wait *,
+.draw-go * {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
 }
+.draw-wait [fill="currentColor"],
+.draw-go [fill="currentColor"] {
+  stroke-dasharray: none;
+  opacity: 0;
+}
+.draw-go * {
+  animation: draw-line 2.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--draw-delay, 0s) + var(--o, 0s));
+}
+.draw-go [fill="currentColor"] {
+  animation: appear 0.8s ease-out forwards;
+  animation-delay: calc(var(--draw-delay, 0s) + var(--o, 0s) + 1.4s);
+}
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+
+/* Monogram letters: the outline is written first, then the letter fills in. */
+.write {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation:
+    write-line 2.4s cubic-bezier(0.45, 0, 0.2, 1) var(--d, 0s) forwards,
+    write-fill 1.2s ease-out calc(var(--d, 0s) + 1.5s) forwards;
+}
+@keyframes write-line { to { stroke-dashoffset: 0; } }
+@keyframes write-fill { to { fill-opacity: 1; stroke-opacity: 0.4; } }
+
+/* Two seed heads drifting slowly across the screen, turning a little as they go. */
+.drift {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  animation: drift-a 42s linear infinite;
+}
+.drift-b {
+  animation-name: drift-b;
+  animation-duration: 54s;
+  animation-delay: -24s;
+}
+.drift > * {
+  animation: flutter 5s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  0% { transform: translate(-12vw, 8vh); }
+  30% { transform: translate(28vw, 30vh); }
+  60% { transform: translate(62vw, 22vh); }
+  100% { transform: translate(110vw, 70vh); }
+}
+@keyframes drift-b {
+  0% { transform: translate(105vw, 30vh); }
+  35% { transform: translate(70vw, 55vh); }
+  70% { transform: translate(30vw, 48vh); }
+  100% { transform: translate(-15vw, 95vh); }
+}
+@keyframes flutter {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(16deg); }
+}
+
+/* The "next" arrow floats down a touch, slowly, to show the way. */
+@keyframes float-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+.float-down { animation: float-down 2.4s ease-in-out infinite; }
 
 /* A quiet box: a hairline of rose gold on a touch of light. */
 .panel {
@@ -101,6 +174,8 @@ body::before,
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .draw-wait *, .draw-go *, .write { animation: none !important; stroke-dasharray: none !important; opacity: 1 !important; fill-opacity: 1 !important; }
+  .drift { display: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

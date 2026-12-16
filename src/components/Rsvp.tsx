@@ -83,8 +83,8 @@ export function Rsvp({ guestName }: { guestName: string | null }) {
   );
 
   return (
-    <section id="rsvp" className="scroll-mt-4 px-6 py-16 sm:px-12" aria-labelledby="rsvp-heading">
-      <div className="mx-auto max-w-xl">
+    <section id="rsvp" className="flex min-h-svh flex-col justify-center px-6 py-20 sm:px-12" aria-labelledby="rsvp-heading">
+      <div className="mx-auto w-full max-w-xl">
         <Heading id="rsvp-heading" title="Coming to celebrate with us?" />
 
         <div className="panel mt-10 rounded-2xl p-5 sm:p-7" aria-live="polite">
