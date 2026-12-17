@@ -13,7 +13,7 @@ npm run preview    # serve the build locally
 
 Personalised links: `http://localhost:5173/?name=Adinan` shows "For Adinan" on the cover and pre-fills the RSVP name. The name is optional.
 
-Autoplay: after the cover, the page moves through its scenes by itself and stops at the RSVP. A touch or scroll pauses it, and it carries on after 5 quiet seconds. Using a button, link, the form or the keyboard stops it until play is pressed (button at the bottom left). The time on each scene is `hold` in `src/components/Flow.tsx`. It does not start on phones set to reduce motion.
+Automatic scroll: after the cover, the page scrolls by itself without stopping, down to the RSVP form. A touch or scroll interrupts it for 1.5 seconds, a button or link for 6 seconds. The speed is `SPEED` in `src/hooks/useAutoScroll.ts`. It does not start on phones set to reduce motion.
 
 Colour themes: the normal link shows blush pink, wine and gold. Add `?theme=navy` (navy and rose gold), `?theme=green` (emerald and gold), `?theme=maroon`, `?theme=black`, `?theme=ivory` or `?theme=lavender` to show another, e.g. `/?name=Nidha&theme=green`. Change the default with `defaultTheme` in `src/config/wedding.ts`; the colours of each theme are in `themes`.
 

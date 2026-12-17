@@ -1,27 +1,27 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Pause, Play } from 'lucide-react';
-import { useAutoplay } from '../hooks/useAutoplay';
+import { ChevronDown } from 'lucide-react';
+import { useAutoScroll } from '../hooks/useAutoScroll';
 import { Seed } from './LineFlora';
 
-/** The invitation's scenes, in order. Each id is a section on the page; `hold` is how long autoplay stays on it. */
+/** The invitation's scenes, in order. Each id is a section on the page. */
 const SCENES = [
-  { id: 'names', label: 'The couple', hold: 3200 },
-  { id: 'invitation', label: 'The invitation', hold: 2600 },
-  { id: 'date', label: 'Save the date', hold: 3400 },
-  { id: 'celebration', label: 'The celebration', hold: 2700 },
-  { id: 'venue', label: 'How to reach us', hold: 2700 },
-  { id: 'rsvp', label: 'Reply', hold: 0 },
+  { id: 'names', label: 'The couple' },
+  { id: 'invitation', label: 'The invitation' },
+  { id: 'date', label: 'Save the date' },
+  { id: 'celebration', label: 'The celebration' },
+  { id: 'venue', label: 'How to reach us' },
+  { id: 'rsvp', label: 'Reply' },
 ];
 
 /**
- * Leads the guest through the invitation scene by scene, like the reference video. It plays by itself
- * until the guest touches the page, with a play / pause button,
+ * Leads the guest through the invitation scene by scene, like the reference video. The page
+ * scrolls by itself down to the reply form, with
  * a "next" button at the bottom and small dots at the side that show where they are.
  */
 export function Flow() {
   const [active, setActive] = useState(0);
-  const { playing, toggle } = useAutoplay(SCENES);
+  useAutoScroll('rsvp');
 
   useEffect(() => {
     const els = SCENES.map((s) => document.getElementById(s.id));
@@ -65,18 +65,6 @@ export function Flow() {
           ))}
         </ol>
       </nav>
-
-      {next && (
-        <button
-          type="button"
-          data-autoplay
-          onClick={toggle}
-          aria-label={playing ? 'Pause the invitation' : 'Play the invitation'}
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-30 inline-flex size-11 items-center justify-center rounded-full border border-wine/25 bg-paper/90 text-wine shadow-lg shadow-ink/10 backdrop-blur transition-colors hover:bg-paper"
-        >
-          {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} className="translate-x-px" aria-hidden="true" />}
-        </button>
-      )}
 
       <AnimatePresence>
         {next && (
