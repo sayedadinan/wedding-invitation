@@ -23,7 +23,7 @@ export function InvitationMessage() {
           <p className="names whitespace-nowrap text-[clamp(2.7rem,13vw,3.8rem)] leading-none text-wine">{couple.bride}</p>
           <p className="caps my-3 text-xs text-gold-text">with</p>
           <p className="names whitespace-nowrap text-[clamp(2.7rem,13vw,3.8rem)] leading-none text-wine">{couple.groom}</p>
-          <p className="mt-5 font-display text-base text-ink">{invitation.groomParents}</p>
+          <p className="mt-5 text-balance font-display text-base text-ink">{invitation.groomParents}</p>
           <p className="mt-1 font-display text-base italic text-muted">{invitation.groomAddress}</p>
         </Reveal>
 
