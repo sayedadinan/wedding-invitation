@@ -15,7 +15,7 @@ Personalised links: `http://localhost:5173/?name=Adinan` shows "For Adinan" on t
 
 Autoplay: after the cover, the page moves through its scenes by itself and stops at the RSVP. A touch or scroll pauses it, and it carries on after 5 quiet seconds. Using a button, link, the form or the keyboard stops it until play is pressed (button at the bottom left). The time on each scene is `hold` in `src/components/Flow.tsx`. It does not start on phones set to reduce motion.
 
-Colour themes: the normal link shows navy and rose gold. Add `?theme=green` (emerald and gold), `?theme=pink` (blush, wine and gold), `?theme=maroon`, `?theme=black`, `?theme=ivory` or `?theme=lavender` to show another, e.g. `/?name=Nidha&theme=green`. Change the default with `defaultTheme` in `src/config/wedding.ts`; the colours of each theme are in `themes`.
+Colour themes: the normal link shows blush pink, wine and gold. Add `?theme=navy` (navy and rose gold), `?theme=green` (emerald and gold), `?theme=maroon`, `?theme=black`, `?theme=ivory` or `?theme=lavender` to show another, e.g. `/?name=Nidha&theme=green`. Change the default with `defaultTheme` in `src/config/wedding.ts`; the colours of each theme are in `themes`.
 
 ## Page structure
 

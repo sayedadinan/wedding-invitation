@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
-/* Design 2. Colours come from src/config/wedding.ts (applied by lib/theme.ts, ?theme=navy|green|pink); these are the navy fallbacks. */
+/* Design 2. Colours come from src/config/wedding.ts (applied by lib/theme.ts, ?theme=navy|green|pink); these are the pink fallbacks. */
 :root {
-  --c-paper: #14172f;
-  --c-paperDeep: #0d0f22;
-  --c-wine: #ddbfb6;
-  --c-wineDeep: #ebd3cb;
-  --c-ink: #f1e6e2;
-  --c-muted: #b3a8b8;
-  --c-gold: #c9a69a;
-  --c-goldText: #d7b9af;
-  --c-line: #32355f;
-  --c-vignette: rgb(4 5 14 / 0.65);
-  --c-glass: rgb(255 255 255 / 0.025);
-  --c-petal: #e9a9b8;
+  --c-paper: #F4D5DC;
+  --c-paperDeep: #EBC1CB;
+  --c-wine: #7A2338;
+  --c-wineDeep: #571527;
+  --c-ink: #3A1A22;
+  --c-muted: #6A434F;
+  --c-gold: #A67843;
+  --c-goldText: #72491F;
+  --c-line: #DDB0BC;
+  --c-vignette: rgb(201 128 146 / 0.45);
+  --c-glass: rgb(255 255 255 / 0.45);
+  --c-petal: #C96F86;
 }
 
 @theme inline {

@@ -105,10 +105,10 @@ export const wedding = {
   },
 
   /**
-   * Colour themes. Guests see `defaultTheme`; add ?theme=green / pink / maroon / black / ivory / lavender to a link to show another
+   * Colour themes. Guests see `defaultTheme`; add ?theme=navy / green / maroon / black / ivory / lavender to a link to show another
    * (works together with ?name=…). Every theme fills the same slots, so the whole page follows.
    */
-  defaultTheme: 'navy' as ThemeName,
+  defaultTheme: 'pink' as ThemeName,
   themes: {
     // Deep navy velvet and rose gold, with blush pink petals.
     navy: {
