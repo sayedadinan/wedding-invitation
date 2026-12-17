@@ -13,7 +13,7 @@ npm run preview    # serve the build locally
 
 Personalised links: `http://localhost:5173/?name=Adinan` shows "For Adinan" on the cover and pre-fills the RSVP name. The name is optional.
 
-Colour themes: the normal link shows navy and rose gold. Add `?theme=green` (emerald and gold) or `?theme=pink` (blush, wine and gold) to show another, e.g. `/?name=Nidha&theme=green`. Change the default with `defaultTheme` in `src/config/wedding.ts`; the colours of each theme are in `themes`.
+Colour themes: the normal link shows navy and rose gold. Add `?theme=green` (emerald and gold), `?theme=pink` (blush, wine and gold), `?theme=maroon`, `?theme=black`, `?theme=ivory` or `?theme=lavender` to show another, e.g. `/?name=Nidha&theme=green`. Change the default with `defaultTheme` in `src/config/wedding.ts`; the colours of each theme are in `themes`.
 
 ## Page structure
 

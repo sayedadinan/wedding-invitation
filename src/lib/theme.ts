@@ -5,6 +5,10 @@ const ALIASES: Record<string, ThemeName> = {
   navy: 'navy', blue: 'navy',
   green: 'green', emerald: 'green',
   pink: 'pink', blush: 'pink', rose: 'pink',
+  maroon: 'maroon', wine: 'maroon', burgundy: 'maroon',
+  black: 'black',
+  ivory: 'ivory', cream: 'ivory', white: 'ivory',
+  lavender: 'lavender', lilac: 'lavender', purple: 'lavender',
 };
 
 /** The theme named in the link (?theme=green), or the default one. */

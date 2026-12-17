@@ -7,7 +7,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-export type ThemeName = 'navy' | 'green' | 'pink';
+export type ThemeName = 'navy' | 'green' | 'pink' | 'maroon' | 'black' | 'ivory' | 'lavender';
 
 export interface WeddingEvent {
   id: string;
@@ -105,7 +105,7 @@ export const wedding = {
   },
 
   /**
-   * Colour themes. Guests see `defaultTheme`; add ?theme=green or ?theme=pink to a link to show another
+   * Colour themes. Guests see `defaultTheme`; add ?theme=green / pink / maroon / black / ivory / lavender to a link to show another
    * (works together with ?name=…). Every theme fills the same slots, so the whole page follows.
    */
   defaultTheme: 'navy' as ThemeName,
@@ -150,6 +150,62 @@ export const wedding = {
       goldText: '#885F36',
       line: '#E9CBD2',
       vignette: 'rgb(222 170 182 / 0.45)',
+      glass: 'rgb(255 255 255 / 0.6)',
+    },
+    // Deep maroon and warm gold.
+    maroon: {
+      paper: '#4A1220',
+      paperDeep: '#3A0D18',
+      wine: '#E2C48E',
+      wineDeep: '#EFD6A8',
+      ink: '#F6EAE0',
+      muted: '#D2B3B3',
+      gold: '#CFAE74',
+      goldText: '#E0C390',
+      line: '#6A2A38',
+      vignette: 'rgb(25 4 9 / 0.6)',
+      glass: 'rgb(255 255 255 / 0.03)',
+    },
+    // Near-black and champagne gold.
+    black: {
+      paper: '#141414',
+      paperDeep: '#0C0C0C',
+      wine: '#D9BC86',
+      wineDeep: '#EBD3A6',
+      ink: '#F3EEE4',
+      muted: '#B0A89A',
+      gold: '#C2A36E',
+      goldText: '#D6BB88',
+      line: '#333028',
+      vignette: 'rgb(0 0 0 / 0.65)',
+      glass: 'rgb(255 255 255 / 0.03)',
+    },
+    // Ivory paper, soft gold and dark brown text: the classic printed card.
+    ivory: {
+      paper: '#FAF5EA',
+      paperDeep: '#F1E8D4',
+      wine: '#8A6A2F',
+      wineDeep: '#6E5322',
+      ink: '#3B2F20',
+      muted: '#76695A',
+      gold: '#B8975A',
+      goldText: '#7F6230',
+      line: '#E6DAC0',
+      vignette: 'rgb(214 192 150 / 0.4)',
+      glass: 'rgb(255 255 255 / 0.65)',
+    },
+    // Soft lavender with silver-grey lines.
+    lavender: {
+      paper: '#EEE9F4',
+      paperDeep: '#E2DAEC',
+      wine: '#5B4F74',
+      wineDeep: '#463C5C',
+      ink: '#2F2A3A',
+      muted: '#6B6479',
+      gold: '#8E8A9C',
+      goldText: '#5E5870',
+      line: '#D6CEE2',
+      vignette: 'rgb(178 165 200 / 0.4)',
       glass: 'rgb(255 255 255 / 0.6)',
     },
   },
