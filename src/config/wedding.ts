@@ -110,19 +110,20 @@ export const wedding = {
    */
   defaultTheme: 'navy' as ThemeName,
   themes: {
-    // Navy velvet and rose gold (from the reference video).
+    // Deep navy velvet and rose gold, with blush pink petals.
     navy: {
-      paper: '#212445', // background
-      paperDeep: '#191B38', // inset boxes
+      paper: '#14172F', // background
+      paperDeep: '#0D0F22', // inset boxes
       wine: '#DDBFB6', // accent: names, headings, buttons
       wineDeep: '#EBD3CB', // button hover
       ink: '#F1E6E2', // main text
       muted: '#B3A8B8', // soft text
       gold: '#C9A69A', // line art
       goldText: '#D7B9AF', // small accent text
-      line: '#3F4170', // hairlines
-      vignette: 'rgb(9 10 26 / 0.6)', // darker edges of the page
+      line: '#32355F', // hairlines
+      vignette: 'rgb(4 5 14 / 0.65)', // darker edges of the page
       glass: 'rgb(255 255 255 / 0.025)', // fill of the quiet boxes
+      petal: '#E9A9B8', // falling petals (blush pink)
     },
     // Deep emerald and soft gold.
     green: {
@@ -140,17 +141,18 @@ export const wedding = {
     },
     // The earlier blush, wine and gold (design 1's colours).
     pink: {
-      paper: '#FAECEF',
-      paperDeep: '#F3D5DB',
+      paper: '#F4D5DC',
+      paperDeep: '#EBC1CB',
       wine: '#7A2338',
       wineDeep: '#571527',
       ink: '#3A1A22',
-      muted: '#7A5660',
-      gold: '#BC9163',
-      goldText: '#885F36',
-      line: '#E9CBD2',
-      vignette: 'rgb(222 170 182 / 0.45)',
-      glass: 'rgb(255 255 255 / 0.6)',
+      muted: '#6A434F',
+      gold: '#A67843',
+      goldText: '#72491F',
+      line: '#DDB0BC',
+      vignette: 'rgb(201 128 146 / 0.45)',
+      glass: 'rgb(255 255 255 / 0.45)',
+      petal: '#C96F86',
     },
     // Deep maroon and warm gold.
     maroon: {

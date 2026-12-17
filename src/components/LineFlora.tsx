@@ -112,7 +112,7 @@ interface DrawProps {
 export function FloralSpray({ className = '', now = false, delay = 0 }: DrawProps) {
   const d = useDraw(now, delay);
   return (
-    <svg ref={d.ref} style={d.style} viewBox="0 0 260 260" className={`${d.cls} pointer-events-none text-gold ${className}`} aria-hidden="true">
+    <svg ref={d.ref} style={d.style} viewBox="0 0 260 260" className={`${d.cls} sway pointer-events-none text-gold ${className}`} aria-hidden="true">
       <g {...lines} strokeWidth={1.2}>
         {/* stems */}
         <g>

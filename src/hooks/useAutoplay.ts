@@ -6,21 +6,29 @@ export interface Scene {
   hold: number;
 }
 
-const GLIDE_MS = 2000; // moving from one scene to the next
-const READ_SPEED = 45; // px per second when a scene is taller than the screen
+const GLIDE_MS = 850; // moving from one scene to the next
+const READ_SPEED = 110; // px per second when a scene is taller than the screen
+
+const RESUME_MS = 5000; // quiet time after a touch or scroll before it carries on
+
+/** 'waiting' = paused by a touch or scroll, carries on by itself; 'off' = stopped until play is pressed. */
+type Mode = 'playing' | 'waiting' | 'off';
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const topOf = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
 
 /**
  * Plays the page like a film: holds each scene, then glides to the next, and stops at the last one.
- * Any touch, scroll or key press pauses it, so it never moves the page while a guest is using it.
+ * A touch or scroll pauses it for a moment, then it carries on by itself. Using a button, link or the
+ * form (or the keyboard) stops it until the guest presses play, so it never moves the page under them.
  */
 export function useAutoplay(scenes: Scene[]) {
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [mode, setMode] = useState<Mode>(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'playing',
+  );
 
   useEffect(() => {
-    if (!playing) return;
+    if (mode !== 'playing') return;
     let frame = 0;
     let stopped = false;
 
@@ -59,31 +67,54 @@ export function useAutoplay(scenes: Scene[]) {
         const left = end - window.scrollY;
         if (left > 40) {
           await run(scenes[i].hold / 2);
-          await glide(end, Math.max(2500, (left / READ_SPEED) * 1000), (t) => t);
+          await glide(end, Math.max(1200, (left / READ_SPEED) * 1000), (t) => t);
           await run(scenes[i].hold / 2);
         } else {
           await run(scenes[i].hold);
         }
         await glide(topOf(next), GLIDE_MS);
       }
-      if (!stopped) setPlaying(false);
+      if (!stopped) setMode('off');
     };
     void play();
 
-    const pause = (event: Event) => {
-      // The play / pause and music buttons look after themselves.
-      if ((event.target as Element | null)?.closest?.('[data-autoplay], [data-music]')) return;
-      setPlaying(false);
-    };
-    const events = ['pointerdown', 'touchstart', 'wheel', 'keydown'] as const;
-    events.forEach((e) => window.addEventListener(e, pause, { passive: true }));
 
     return () => {
       stopped = true;
       cancelAnimationFrame(frame);
-      events.forEach((e) => window.removeEventListener(e, pause));
     };
-  }, [playing, scenes]);
+  }, [mode, scenes]);
 
-  return { playing, toggle: () => setPlaying((p) => !p) };
+  // Give way to the guest, then carry on once they have been still for a while.
+  useEffect(() => {
+    if (mode === 'off') return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const wait = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => setMode('playing'), RESUME_MS);
+    };
+    if (mode === 'waiting') wait();
+
+    const onInput = (event: Event) => {
+      const target = event.target as Element | null;
+      // The play / pause and music buttons look after themselves.
+      if (target?.closest?.('[data-autoplay], [data-music]')) return;
+      const using = target?.closest?.('a, button, input, label') && !target.closest('[data-scene-nav]');
+      if (event.type === 'keydown' || using) setMode('off');
+      else if (mode === 'playing') setMode('waiting');
+      else wait();
+    };
+    const events = ['pointerdown', 'touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'] as const;
+    events.forEach((e) => window.addEventListener(e, onInput, { passive: true }));
+    // Momentum scrolling after a swipe also counts as the guest moving the page.
+    if (mode === 'waiting') window.addEventListener('scroll', wait, { passive: true });
+
+    return () => {
+      clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, onInput));
+      window.removeEventListener('scroll', wait);
+    };
+  }, [mode]);
+
+  return { playing: mode === 'playing', toggle: () => setMode((m) => (m === 'playing' ? 'off' : 'playing')) };
 }

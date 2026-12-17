@@ -5,7 +5,7 @@ import { Divider, FloralSpray } from './LineFlora';
 const fade = (delay: number) => ({
   initial: { opacity: 0 },
   animate: { opacity: 1 },
-  transition: { duration: 1.4, delay, ease: 'easeOut' as const },
+  transition: { duration: 0.7, delay, ease: 'easeOut' as const },
 });
 
 /** A name that appears as if it were being written, left to right. */
@@ -15,7 +15,7 @@ function WrittenName({ children, delay }: { children: string; delay: number }) {
       className="names block whitespace-nowrap text-[clamp(3rem,15vw,5rem)] leading-[1] text-wine"
       initial={{ clipPath: 'inset(-25% 100% -25% -5%)' }}
       animate={{ clipPath: 'inset(-25% -5% -25% -5%)' }}
-      transition={{ duration: 1.6, delay, ease: 'easeInOut' }}
+      transition={{ duration: 0.8, delay, ease: 'easeInOut' }}
     >
       {children}
     </motion.span>
@@ -29,7 +29,7 @@ export function Hero() {
   return (
     <section id="names" className="relative flex min-h-svh items-center justify-center overflow-hidden px-6 py-16" aria-labelledby="hero-heading">
       <FloralSpray now delay={0.2} className="absolute -left-6 -top-6 w-48 sm:w-80" />
-      <FloralSpray now delay={1.2} className="absolute -bottom-6 -right-6 w-48 rotate-180 sm:w-80" />
+      <FloralSpray now delay={0.5} className="absolute -bottom-6 -right-6 w-48 rotate-180 sm:w-80" />
 
       <div className="relative w-full max-w-md text-center">
         <motion.p
@@ -42,21 +42,21 @@ export function Hero() {
         >
           {invitation.bismillah}
         </motion.p>
-        <motion.p {...fade(0.5)} className="font-display text-base italic leading-relaxed text-muted">
+        <motion.p {...fade(0.4)} className="font-display text-base italic leading-relaxed text-muted">
           {invitation.bismillahMeaning[0]}
           <br />
           {invitation.bismillahMeaning[1]}
         </motion.p>
 
         <h1 id="hero-heading" className="mt-10">
-          <WrittenName delay={0.9}>{couple.bride}</WrittenName>
-          <motion.span {...fade(2.3)} className="caps my-3 block text-xs text-gold-text">
+          <WrittenName delay={0.6}>{couple.bride}</WrittenName>
+          <motion.span {...fade(1.2)} className="caps my-3 block text-xs text-gold-text">
             with
           </motion.span>
-          <WrittenName delay={2.6}>{couple.groom}</WrittenName>
+          <WrittenName delay={1.3}>{couple.groom}</WrittenName>
         </h1>
 
-        <Divider now delay={3.6} className="mt-8" />
+        <Divider now delay={1.8} className="mt-8" />
       </div>
     </section>
   );

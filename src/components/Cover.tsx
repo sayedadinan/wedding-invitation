@@ -4,7 +4,7 @@ import { wedding } from '../config/wedding';
 import { FloralSpray } from './LineFlora';
 
 /** The cover opens by itself after this long. Tapping opens it straight away. */
-const AUTO_OPEN_MS = 7500;
+const AUTO_OPEN_MS = 3000;
 
 interface CoverProps {
   guestName: string | null;
@@ -15,7 +15,7 @@ interface CoverProps {
 const fade = (delay: number) => ({
   initial: { opacity: 0 },
   animate: { opacity: 1 },
-  transition: { duration: 1.4, delay, ease: 'easeOut' as const },
+  transition: { duration: 0.7, delay, ease: 'easeOut' as const },
 });
 
 /**
@@ -65,7 +65,7 @@ export function Cover({ guestName, onOpen }: CoverProps) {
     <motion.section
       className="velvet fixed inset-0 z-40 overflow-hidden"
       exit={{ opacity: 0 }}
-      transition={{ duration: 1.2, ease: 'easeInOut' }}
+      transition={{ duration: 0.7, ease: 'easeInOut' }}
       aria-label="Invitation cover"
     >
       <button
@@ -80,25 +80,25 @@ export function Cover({ guestName, onOpen }: CoverProps) {
 
         {/* Monogram: two light serif initials written stroke by stroke on a diagonal, a flower spray growing behind them */}
         <span className="relative my-8 block size-[15rem] sm:size-[17.5rem]" aria-hidden="true">
-          <FloralSpray now delay={0.5} className="absolute -right-16 -top-10 w-[13rem] -scale-x-100 opacity-80 sm:w-[15rem]" />
+          <FloralSpray now delay={0.2} className="absolute -right-16 -top-10 w-[13rem] -scale-x-100 opacity-80 sm:w-[15rem]" />
           {fontsReady && (
             <svg viewBox="0 0 270 270" className="absolute inset-0 size-full overflow-visible text-wine">
-              <text x="14" y="150" fontSize="172" fontWeight="300" className="write font-display" style={{ '--d': '0.3s' } as CSSProperties}>
+              <text x="14" y="150" fontSize="172" fontWeight="300" className="write font-display" style={{ '--d': '0.1s' } as CSSProperties}>
                 {first}
               </text>
-              <text x="128" y="262" fontSize="172" fontWeight="300" className="write font-display" style={{ '--d': '1.1s' } as CSSProperties}>
+              <text x="128" y="262" fontSize="172" fontWeight="300" className="write font-display" style={{ '--d': '0.5s' } as CSSProperties}>
                 {second}
               </text>
             </svg>
           )}
         </span>
 
-        <motion.span {...fade(3)} className="block">
+        <motion.span {...fade(1.3)} className="block">
           <span className="block break-words font-display text-2xl italic text-ink">
             {guestName ? `For ${guestName}` : 'A letter for you'}
           </span>
         </motion.span>
-        <motion.span {...fade(3.6)} className="block">
+        <motion.span {...fade(1.6)} className="block">
           <span className="caps mt-6 inline-block border-b border-wine/40 pb-1 text-[0.7rem] text-gold-text">Tap to open</span>
         </motion.span>
       </button>

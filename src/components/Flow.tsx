@@ -6,11 +6,11 @@ import { Seed } from './LineFlora';
 
 /** The invitation's scenes, in order. Each id is a section on the page; `hold` is how long autoplay stays on it. */
 const SCENES = [
-  { id: 'names', label: 'The couple', hold: 7500 },
-  { id: 'invitation', label: 'The invitation', hold: 6000 },
-  { id: 'date', label: 'Save the date', hold: 6500 },
-  { id: 'celebration', label: 'The celebration', hold: 6500 },
-  { id: 'venue', label: 'How to reach us', hold: 6500 },
+  { id: 'names', label: 'The couple', hold: 3200 },
+  { id: 'invitation', label: 'The invitation', hold: 2600 },
+  { id: 'date', label: 'Save the date', hold: 3400 },
+  { id: 'celebration', label: 'The celebration', hold: 2700 },
+  { id: 'venue', label: 'How to reach us', hold: 2700 },
   { id: 'rsvp', label: 'Reply', hold: 0 },
 ];
 
@@ -44,7 +44,7 @@ export function Flow() {
 
   return (
     <>
-      <nav aria-label="Parts of the invitation" className="fixed right-2 top-1/2 z-30 -translate-y-1/2 sm:right-5">
+      <nav data-scene-nav aria-label="Parts of the invitation" className="fixed right-2 top-1/2 z-30 -translate-y-1/2 sm:right-5">
         <ol className="flex flex-col items-center gap-1">
           {SCENES.map((s, i) => (
             <li key={s.id}>
@@ -83,6 +83,7 @@ export function Flow() {
           <motion.button
             key="next"
             type="button"
+            data-scene-nav
             onClick={() => go(active + 1)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -110,7 +111,16 @@ export function Flow() {
   );
 }
 
-/** Two little seed heads drifting across the screen, as in the reference. Decoration only. */
+/** Falling petals: where each starts (left), its size, fall time and head start. Few and small, so phones stay smooth. */
+const PETALS = [
+  { left: '8%', size: 13, fall: 11, start: -2 },
+  { left: '27%', size: 10, fall: 14, start: -9 },
+  { left: '48%', size: 12, fall: 12, start: -5 },
+  { left: '69%', size: 10, fall: 15, start: -12 },
+  { left: '88%', size: 14, fall: 10, start: -7 },
+];
+
+/** Two little seed heads drifting across the screen, as in the reference, among pink petals. Decoration only. */
 export function Drifters() {
   return (
     <div className="pointer-events-none fixed inset-0 z-[45] overflow-hidden" aria-hidden="true">
@@ -120,6 +130,13 @@ export function Drifters() {
       <div className="drift drift-b">
         <Seed className="w-5 opacity-70" />
       </div>
+      {PETALS.map((p) => (
+        <span
+          key={p.left}
+          className="petal"
+          style={{ left: p.left, width: p.size, height: p.size, animationDuration: `${p.fall}s`, animationDelay: `${p.start}s` }}
+        />
+      ))}
     </div>
   );
 }
