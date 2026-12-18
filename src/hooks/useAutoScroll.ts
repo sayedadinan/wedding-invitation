@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 
-const SPEED = 280; // px per second
+const SPEED = 140; // px per second
 const START_MS = 900; // a moment for the names to start writing themselves
-const RAMP_S = 1; // time to reach full speed, so it never starts with a jerk
+const RAMP_S = 1.2; // time to reach full speed, so it never starts with a jerk
 const RESUME_MS = 1500; // after a touch or scroll
 const RESUME_CONTROL_MS = 6000; // after using a button or link, e.g. to read a phone number
 
